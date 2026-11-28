@@ -1,0 +1,1232 @@
+{
+  "driver_line_coverage": {
+    "base": {
+      "max": 0.8541666666666666,
+      "median": 0.7218543046357616,
+      "min": 0.6390728476821192,
+      "n": 34,
+      "q1": 0.6688741721854304,
+      "q3": 0.8541666666666666
+    },
+    "clock": {
+      "max": 0.8541666666666666,
+      "median": 0.7119205298013245,
+      "min": 0.6390728476821192,
+      "n": 32,
+      "q1": 0.6688741721854304,
+      "q3": 0.8541666666666666
+    },
+    "counter": {
+      "max": 0.896551724137931,
+      "median": 0.896551724137931,
+      "min": 0.896551724137931,
+      "n": 1,
+      "q1": 0.896551724137931,
+      "q3": 0.896551724137931
+    },
+    "upstream": {
+      "max": 0.8541666666666666,
+      "median": 0.7417218543046358,
+      "min": 0.6158940397350994,
+      "n": 3,
+      "q1": 0.6788079470198676,
+      "q3": 0.7979442604856513
+    }
+  },
+  "integrity": {
+    "job_b_execution_sha256": "8727102a58577ea7531b0be042b7143b5cc6de07c55ce6ebe391584312f0bb88",
+    "job_b_inputs_passed": true,
+    "job_b_protected_unchanged": true,
+    "job_c_execution_sha256": "ed36f62fe6d92b166344611040f2090fd3e82dcc33d0f26871c06e19f5c071ee",
+    "job_c_inputs_passed": true,
+    "job_c_protected_unchanged": true
+  },
+  "job_b": {
+    "cohorts": {
+      "base": {
+        "build_failure": 0,
+        "explicit_only_per_suite": {
+          "max": 0.41033434650455924,
+          "median": 0.3767123287671233,
+          "min": 0.32857142857142857,
+          "n": 34,
+          "q1": 0.3724137931034483,
+          "q3": 0.3933333333333333
+        },
+        "explicit_only_score": 0.3794383273537053,
+        "harness_error": 238,
+        "kill_cause": {
+          "case_vector": 3067,
+          "virtual_timeout": 545,
+          "wall_cap": 48
+        },
+        "killed": 3660,
+        "per_suite": {
+          "max": 0.4535211267605634,
+          "median": 0.42038216560509556,
+          "min": 0.37333333333333335,
+          "n": 34,
+          "q1": 0.4144850893083231,
+          "q3": 0.43309621604460585
+        },
+        "planned": 8914,
+        "score": 0.4218533886583679,
+        "survived": 5016
+      },
+      "clock": {
+        "build_failure": 0,
+        "explicit_only_per_suite": {
+          "max": 0.4036144578313253,
+          "median": 0.37411971830985913,
+          "min": 0.25793650793650796,
+          "n": 32,
+          "q1": 0.3565236133729285,
+          "q3": 0.39015625
+        },
+        "explicit_only_score": 0.3712511560311798,
+        "harness_error": 228,
+        "kill_cause": {
+          "case_vector": 2810,
+          "virtual_timeout": 555,
+          "wall_cap": 54
+        },
+        "killed": 3419,
+        "per_suite": {
+          "max": 0.44837758112094395,
+          "median": 0.42038216560509556,
+          "min": 0.36942675159235666,
+          "n": 32,
+          "q1": 0.39916666666666667,
+          "q3": 0.4318706120632499
+        },
+        "planned": 8406,
+        "score": 0.41807287845438984,
+        "survived": 4759
+      },
+      "upstream": {
+        "build_failure": 0,
+        "explicit_only_per_suite": {
+          "max": 0.4411764705882353,
+          "median": 0.35172413793103446,
+          "min": 0.31020408163265306,
+          "n": 3,
+          "q1": 0.33096410978184376,
+          "q3": 0.3964503042596349
+        },
+        "explicit_only_score": 0.3764367816091954,
+        "harness_error": 22,
+        "kill_cause": {
+          "case_vector": 262,
+          "virtual_timeout": 45,
+          "wall_cap": 10
+        },
+        "killed": 317,
+        "per_suite": {
+          "max": 0.48024316109422494,
+          "median": 0.4012738853503185,
+          "min": 0.3622641509433962,
+          "n": 3,
+          "q1": 0.3817690181468574,
+          "q3": 0.4407585232222717
+        },
+        "planned": 773,
+        "score": 0.422103861517976,
+        "survived": 434
+      }
+    },
+    "families": {
+      "rtc_alarm_callback": {
+        "base": {
+          "max": 0.43952802359882004,
+          "median": 0.4096177370030581,
+          "min": 0.37333333333333335,
+          "n": 10,
+          "q1": 0.3825,
+          "q3": 0.41647553516819574
+        },
+        "clock": {
+          "max": 0.44837758112094395,
+          "median": 0.4066666666666667,
+          "min": 0.37666666666666665,
+          "n": 9,
+          "q1": 0.39666666666666667,
+          "q3": 0.42507645259938837
+        },
+        "upstream": {
+          "max": 0.3622641509433962,
+          "median": 0.3622641509433962,
+          "min": 0.3622641509433962,
+          "n": 1,
+          "q1": 0.3622641509433962,
+          "q3": 0.3622641509433962
+        }
+      },
+      "rtc_alarm_pending": {
+        "base": {
+          "max": 0.4535211267605634,
+          "median": 0.43440233236151604,
+          "min": 0.42990654205607476,
+          "n": 10,
+          "q1": 0.43302180685358255,
+          "q3": 0.4449497608705191
+        },
+        "clock": {
+          "max": 0.4422535211267606,
+          "median": 0.43302180685358255,
+          "min": 0.42679127725856697,
+          "n": 10,
+          "q1": 0.4318706120632499,
+          "q3": 0.4395043731778425
+        },
+        "upstream": {
+          "max": 0.48024316109422494,
+          "median": 0.48024316109422494,
+          "min": 0.48024316109422494,
+          "n": 1,
+          "q1": 0.48024316109422494,
+          "q3": 0.48024316109422494
+        }
+      },
+      "rtc_time_counting": {
+        "base": {
+          "max": 0.43312101910828027,
+          "median": 0.42038216560509556,
+          "min": 0.4129032258064516,
+          "n": 14,
+          "q1": 0.41534826381754675,
+          "q3": 0.42038216560509556
+        },
+        "clock": {
+          "max": 0.4258064516129032,
+          "median": 0.4140127388535032,
+          "min": 0.36942675159235666,
+          "n": 13,
+          "q1": 0.38064516129032255,
+          "q3": 0.42038216560509556
+        },
+        "upstream": {
+          "max": 0.4012738853503185,
+          "median": 0.4012738853503185,
+          "min": 0.4012738853503185,
+          "n": 1,
+          "q1": 0.4012738853503185,
+          "q3": 0.4012738853503185
+        }
+      }
+    },
+    "overall": {
+      "build_failure": 0,
+      "explicit_only_score": 0.37551994127722044,
+      "harness_error": 488,
+      "kill_cause": {
+        "case_vector": 6139,
+        "virtual_timeout": 1145,
+        "wall_cap": 112
+      },
+      "killed": 7396,
+      "planned": 18093,
+      "score": 0.42010792388525986,
+      "survived": 10209
+    },
+    "paired_clock_vs_base": {
+      "distribution": {
+        "max": 0.030000000000000027,
+        "median": -0.0031152647975077885,
+        "min": -0.0509554140127389,
+        "n": 32,
+        "q1": -0.012501539851353008,
+        "q3": 0.003492413549752979
+      },
+      "equal": 4,
+      "improved": 10,
+      "n": 32,
+      "worse": 18
+    },
+    "replay": {
+      "reproduced": 30,
+      "selected": 30
+    },
+    "scheduled": 18093,
+    "suites": {
+      "astra-range_absent-rtc_alarm_callback-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.39490445859872614,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 124,
+          "virtual_timeout": 22,
+          "wall_cap": 3
+        },
+        "killed": 149,
+        "planned": 349,
+        "score": 0.43952802359882004,
+        "survived": 190
+      },
+      "astra-range_absent-rtc_alarm_callback-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3675496688741722,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 111,
+          "virtual_timeout": 22,
+          "wall_cap": 3
+        },
+        "killed": 136,
+        "planned": 337,
+        "score": 0.41590214067278286,
+        "survived": 191
+      },
+      "astra-range_absent-rtc_alarm_callback-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3696369636963696,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 112,
+          "virtual_timeout": 22,
+          "wall_cap": 2
+        },
+        "killed": 136,
+        "planned": 337,
+        "score": 0.41590214067278286,
+        "survived": 191
+      },
+      "astra-range_absent-rtc_alarm_callback-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.37623762376237624,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 114,
+          "virtual_timeout": 21,
+          "wall_cap": 3
+        },
+        "killed": 138,
+        "planned": 337,
+        "score": 0.42201834862385323,
+        "survived": 189
+      },
+      "astra-range_absent-rtc_alarm_callback-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3767123287671233,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 110,
+          "virtual_timeout": 18,
+          "wall_cap": 2
+        },
+        "killed": 130,
+        "planned": 322,
+        "score": 0.4166666666666667,
+        "survived": 182
+      },
+      "astra-range_absent-rtc_alarm_pending-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.40425531914893614,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 133,
+          "virtual_timeout": 24,
+          "wall_cap": 2
+        },
+        "killed": 159,
+        "planned": 365,
+        "score": 0.447887323943662,
+        "survived": 196
+      },
+      "astra-range_absent-rtc_alarm_pending-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.39375,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 126,
+          "virtual_timeout": 22,
+          "wall_cap": 1
+        },
+        "killed": 149,
+        "planned": 353,
+        "score": 0.43440233236151604,
+        "survived": 194
+      },
+      "astra-range_absent-rtc_alarm_pending-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.41033434650455924,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 135,
+          "virtual_timeout": 24,
+          "wall_cap": 2
+        },
+        "killed": 161,
+        "planned": 365,
+        "score": 0.4535211267605634,
+        "survived": 194
+      },
+      "astra-range_absent-rtc_alarm_pending-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.41033434650455924,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 135,
+          "virtual_timeout": 25,
+          "wall_cap": 1
+        },
+        "killed": 161,
+        "planned": 365,
+        "score": 0.4535211267605634,
+        "survived": 194
+      },
+      "astra-range_absent-rtc_alarm_pending-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.39375,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 126,
+          "virtual_timeout": 21,
+          "wall_cap": 2
+        },
+        "killed": 149,
+        "planned": 353,
+        "score": 0.43440233236151604,
+        "survived": 194
+      },
+      "astra-range_absent-rtc_time_counting-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.38095238095238093,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 56,
+          "virtual_timeout": 9,
+          "wall_cap": 1
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.42038216560509556,
+        "survived": 91
+      },
+      "astra-range_absent-rtc_time_counting-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3724137931034483,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 54,
+          "virtual_timeout": 11,
+          "wall_cap": 1
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.42038216560509556,
+        "survived": 91
+      },
+      "astra-range_absent-rtc_time_counting-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3819444444444444,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 55,
+          "virtual_timeout": 13
+        },
+        "killed": 68,
+        "planned": 159,
+        "score": 0.43312101910828027,
+        "survived": 89
+      },
+      "astra-range_absent-rtc_time_counting-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3767123287671233,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 55,
+          "virtual_timeout": 10,
+          "wall_cap": 1
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.42038216560509556,
+        "survived": 91
+      },
+      "astra-range_absent-rtc_time_counting-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3767123287671233,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 55,
+          "virtual_timeout": 11
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.42038216560509556,
+        "survived": 91
+      },
+      "astra-range_present-rtc_alarm_callback-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3801369863013699,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 111,
+          "virtual_timeout": 19,
+          "wall_cap": 1
+        },
+        "killed": 131,
+        "planned": 322,
+        "score": 0.4198717948717949,
+        "survived": 181
+      },
+      "astra-range_present-rtc_alarm_callback-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.37748344370860926,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 114,
+          "virtual_timeout": 22,
+          "wall_cap": 3
+        },
+        "killed": 139,
+        "planned": 337,
+        "score": 0.42507645259938837,
+        "survived": 188
+      },
+      "astra-range_present-rtc_alarm_callback-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3987138263665595,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 124,
+          "virtual_timeout": 24,
+          "wall_cap": 4
+        },
+        "killed": 152,
+        "planned": 349,
+        "score": 0.44837758112094395,
+        "survived": 187
+      },
+      "astra-range_present-rtc_alarm_callback-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.38688524590163936,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 118,
+          "virtual_timeout": 20,
+          "wall_cap": 2
+        },
+        "killed": 140,
+        "planned": 337,
+        "score": 0.42813455657492355,
+        "survived": 187
+      },
+      "astra-range_present-rtc_alarm_pending-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3943217665615142,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 125,
+          "virtual_timeout": 24,
+          "wall_cap": 2
+        },
+        "killed": 151,
+        "planned": 353,
+        "score": 0.4402332361516035,
+        "survived": 192
+      },
+      "astra-range_present-rtc_alarm_pending-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.390625,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 125,
+          "virtual_timeout": 21,
+          "wall_cap": 2
+        },
+        "killed": 148,
+        "planned": 353,
+        "score": 0.4314868804664723,
+        "survived": 195
+      },
+      "astra-range_present-rtc_alarm_pending-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.40181268882175225,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 133,
+          "virtual_timeout": 23,
+          "wall_cap": 1
+        },
+        "killed": 157,
+        "planned": 365,
+        "score": 0.4422535211267606,
+        "survived": 198
+      },
+      "astra-range_present-rtc_alarm_pending-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.396875,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 127,
+          "virtual_timeout": 20,
+          "wall_cap": 3
+        },
+        "killed": 150,
+        "planned": 353,
+        "score": 0.43731778425655976,
+        "survived": 193
+      },
+      "astra-range_present-rtc_alarm_pending-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.4036144578313253,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 134,
+          "virtual_timeout": 22,
+          "wall_cap": 1
+        },
+        "killed": 157,
+        "planned": 365,
+        "score": 0.4422535211267606,
+        "survived": 198
+      },
+      "astra-range_present-rtc_time_counting-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3125,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 45,
+          "virtual_timeout": 11,
+          "wall_cap": 2
+        },
+        "killed": 58,
+        "planned": 159,
+        "score": 0.36942675159235666,
+        "survived": 99
+      },
+      "astra-range_present-rtc_time_counting-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.38095238095238093,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 56,
+          "virtual_timeout": 10
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.42038216560509556,
+        "survived": 91
+      },
+      "astra-range_present-rtc_time_counting-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3356164383561644,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 49,
+          "virtual_timeout": 10,
+          "wall_cap": 1
+        },
+        "killed": 60,
+        "planned": 159,
+        "score": 0.3821656050955414,
+        "survived": 97
+      },
+      "astra-range_present-rtc_time_counting-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3561643835616438,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 52,
+          "virtual_timeout": 10,
+          "wall_cap": 1
+        },
+        "killed": 63,
+        "planned": 159,
+        "score": 0.4012738853503185,
+        "survived": 94
+      },
+      "astra-range_present-rtc_time_counting-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3724137931034483,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 54,
+          "virtual_timeout": 11,
+          "wall_cap": 1
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.42038216560509556,
+        "survived": 91
+      },
+      "luna-range_absent-rtc_time_counting-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.38620689655172413,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 56,
+          "virtual_timeout": 10
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.4258064516129032,
+        "survived": 89
+      },
+      "luna-range_absent-rtc_time_counting-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3724137931034483,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 54,
+          "virtual_timeout": 10
+        },
+        "killed": 64,
+        "planned": 159,
+        "score": 0.4129032258064516,
+        "survived": 91
+      },
+      "luna-range_absent-rtc_time_counting-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3945578231292517,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 58,
+          "virtual_timeout": 9,
+          "wall_cap": 1
+        },
+        "killed": 68,
+        "planned": 159,
+        "score": 0.43312101910828027,
+        "survived": 89
+      },
+      "luna-range_absent-rtc_time_counting-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3793103448275862,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 55,
+          "virtual_timeout": 10
+        },
+        "killed": 65,
+        "planned": 159,
+        "score": 0.41935483870967744,
+        "survived": 90
+      },
+      "luna-range_present-rtc_time_counting-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.375,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 54,
+          "virtual_timeout": 10,
+          "wall_cap": 1
+        },
+        "killed": 65,
+        "planned": 159,
+        "score": 0.41935483870967744,
+        "survived": 90
+      },
+      "luna-range_present-rtc_time_counting-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3732394366197183,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 53,
+          "virtual_timeout": 13
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.4258064516129032,
+        "survived": 89
+      },
+      "luna-range_present-rtc_time_counting-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3819444444444444,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 55,
+          "virtual_timeout": 10,
+          "wall_cap": 1
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.4258064516129032,
+        "survived": 89
+      },
+      "sol-range_absent-rtc_alarm_callback-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.35714285714285715,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 100,
+          "virtual_timeout": 17,
+          "wall_cap": 3
+        },
+        "killed": 120,
+        "planned": 310,
+        "score": 0.4,
+        "survived": 180
+      },
+      "sol-range_absent-rtc_alarm_callback-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.32857142857142857,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 92,
+          "virtual_timeout": 16,
+          "wall_cap": 4
+        },
+        "killed": 112,
+        "planned": 310,
+        "score": 0.37333333333333335,
+        "survived": 188
+      },
+      "sol-range_absent-rtc_alarm_callback-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.33214285714285713,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 93,
+          "virtual_timeout": 19,
+          "wall_cap": 1
+        },
+        "killed": 113,
+        "planned": 310,
+        "score": 0.37666666666666665,
+        "survived": 187
+      },
+      "sol-range_absent-rtc_alarm_callback-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3674911660777385,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 104,
+          "virtual_timeout": 14,
+          "wall_cap": 3
+        },
+        "killed": 121,
+        "planned": 310,
+        "score": 0.4033333333333333,
+        "survived": 179
+      },
+      "sol-range_absent-rtc_alarm_callback-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.32857142857142857,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 92,
+          "virtual_timeout": 19,
+          "wall_cap": 1
+        },
+        "killed": 112,
+        "planned": 310,
+        "score": 0.37333333333333335,
+        "survived": 188
+      },
+      "sol-range_absent-rtc_alarm_pending-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3933333333333333,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 118,
+          "virtual_timeout": 19,
+          "wall_cap": 2
+        },
+        "killed": 139,
+        "planned": 331,
+        "score": 0.43302180685358255,
+        "survived": 182
+      },
+      "sol-range_absent-rtc_alarm_pending-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.39,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 117,
+          "virtual_timeout": 20,
+          "wall_cap": 1
+        },
+        "killed": 138,
+        "planned": 331,
+        "score": 0.42990654205607476,
+        "survived": 183
+      },
+      "sol-range_absent-rtc_alarm_pending-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.39666666666666667,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 119,
+          "virtual_timeout": 20,
+          "wall_cap": 1
+        },
+        "killed": 140,
+        "planned": 331,
+        "score": 0.43613707165109034,
+        "survived": 181
+      },
+      "sol-range_absent-rtc_alarm_pending-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3920265780730897,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 118,
+          "virtual_timeout": 18,
+          "wall_cap": 2
+        },
+        "killed": 138,
+        "planned": 331,
+        "score": 0.42990654205607476,
+        "survived": 183
+      },
+      "sol-range_absent-rtc_alarm_pending-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3933333333333333,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 118,
+          "virtual_timeout": 19,
+          "wall_cap": 2
+        },
+        "killed": 139,
+        "planned": 331,
+        "score": 0.43302180685358255,
+        "survived": 182
+      },
+      "sol-range_absent-rtc_time_counting-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3767123287671233,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 55,
+          "virtual_timeout": 10,
+          "wall_cap": 1
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.42038216560509556,
+        "survived": 91
+      },
+      "sol-range_absent-rtc_time_counting-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3741496598639456,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 55,
+          "virtual_timeout": 9,
+          "wall_cap": 1
+        },
+        "killed": 65,
+        "planned": 159,
+        "score": 0.4140127388535032,
+        "survived": 92
+      },
+      "sol-range_absent-rtc_time_counting-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3724137931034483,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 54,
+          "virtual_timeout": 10
+        },
+        "killed": 64,
+        "planned": 159,
+        "score": 0.4129032258064516,
+        "survived": 91
+      },
+      "sol-range_absent-rtc_time_counting-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3724137931034483,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 54,
+          "virtual_timeout": 10
+        },
+        "killed": 64,
+        "planned": 159,
+        "score": 0.4129032258064516,
+        "survived": 91
+      },
+      "sol-range_absent-rtc_time_counting-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3724137931034483,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 54,
+          "virtual_timeout": 11,
+          "wall_cap": 1
+        },
+        "killed": 66,
+        "planned": 159,
+        "score": 0.42038216560509556,
+        "survived": 91
+      },
+      "sol-range_present-rtc_alarm_callback-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.33214285714285713,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 93,
+          "virtual_timeout": 19,
+          "wall_cap": 1
+        },
+        "killed": 113,
+        "planned": 310,
+        "score": 0.37666666666666665,
+        "survived": 187
+      },
+      "sol-range_present-rtc_alarm_callback-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.36042402826855124,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 102,
+          "virtual_timeout": 15,
+          "wall_cap": 2
+        },
+        "killed": 119,
+        "planned": 310,
+        "score": 0.39666666666666667,
+        "survived": 181
+      },
+      "sol-range_present-rtc_alarm_callback-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3710247349823322,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 105,
+          "virtual_timeout": 13,
+          "wall_cap": 4
+        },
+        "killed": 122,
+        "planned": 310,
+        "score": 0.4066666666666667,
+        "survived": 178
+      },
+      "sol-range_present-rtc_alarm_callback-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.36395759717314485,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 103,
+          "virtual_timeout": 16,
+          "wall_cap": 1
+        },
+        "killed": 120,
+        "planned": 310,
+        "score": 0.4,
+        "survived": 180
+      },
+      "sol-range_present-rtc_alarm_callback-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.25793650793650796,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 65,
+          "virtual_timeout": 44,
+          "wall_cap": 4
+        },
+        "killed": 113,
+        "planned": 310,
+        "score": 0.37666666666666665,
+        "survived": 187
+      },
+      "sol-range_present-rtc_alarm_pending-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3933333333333333,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 118,
+          "virtual_timeout": 19,
+          "wall_cap": 2
+        },
+        "killed": 139,
+        "planned": 331,
+        "score": 0.43302180685358255,
+        "survived": 182
+      },
+      "sol-range_present-rtc_alarm_pending-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.35664335664335667,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 102,
+          "virtual_timeout": 34,
+          "wall_cap": 1
+        },
+        "killed": 137,
+        "planned": 331,
+        "score": 0.42679127725856697,
+        "survived": 184
+      },
+      "sol-range_present-rtc_alarm_pending-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3933333333333333,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 118,
+          "virtual_timeout": 20,
+          "wall_cap": 1
+        },
+        "killed": 139,
+        "planned": 331,
+        "score": 0.43302180685358255,
+        "survived": 182
+      },
+      "sol-range_present-rtc_alarm_pending-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.38926174496644295,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 116,
+          "virtual_timeout": 20,
+          "wall_cap": 3
+        },
+        "killed": 139,
+        "planned": 331,
+        "score": 0.43302180685358255,
+        "survived": 182
+      },
+      "sol-range_present-rtc_alarm_pending-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.39,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 117,
+          "virtual_timeout": 19,
+          "wall_cap": 2
+        },
+        "killed": 138,
+        "planned": 331,
+        "score": 0.42990654205607476,
+        "survived": 183
+      },
+      "sol-range_present-rtc_time_counting-r01": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3611111111111111,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 52,
+          "virtual_timeout": 12,
+          "wall_cap": 1
+        },
+        "killed": 65,
+        "planned": 159,
+        "score": 0.4140127388535032,
+        "survived": 92
+      },
+      "sol-range_present-rtc_time_counting-r02": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3611111111111111,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 52,
+          "virtual_timeout": 11,
+          "wall_cap": 2
+        },
+        "killed": 65,
+        "planned": 159,
+        "score": 0.4140127388535032,
+        "survived": 92
+      },
+      "sol-range_present-rtc_time_counting-r03": {
+        "build_failure": 0,
+        "explicit_only_score": 0.323943661971831,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 46,
+          "virtual_timeout": 11,
+          "wall_cap": 2
+        },
+        "killed": 59,
+        "planned": 159,
+        "score": 0.38064516129032255,
+        "survived": 96
+      },
+      "sol-range_present-rtc_time_counting-r04": {
+        "build_failure": 0,
+        "explicit_only_score": 0.3263888888888889,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 47,
+          "virtual_timeout": 10,
+          "wall_cap": 1
+        },
+        "killed": 58,
+        "planned": 159,
+        "score": 0.3741935483870968,
+        "survived": 97
+      },
+      "sol-range_present-rtc_time_counting-r05": {
+        "build_failure": 0,
+        "explicit_only_score": 0.31690140845070425,
+        "harness_error": 4,
+        "kill_cause": {
+          "case_vector": 45,
+          "virtual_timeout": 12,
+          "wall_cap": 1
+        },
+        "killed": 58,
+        "planned": 159,
+        "score": 0.3741935483870968,
+        "survived": 97
+      },
+      "upstream-rtc_alarm_callback": {
+        "build_failure": 0,
+        "explicit_only_score": 0.31020408163265306,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 76,
+          "virtual_timeout": 17,
+          "wall_cap": 3
+        },
+        "killed": 96,
+        "planned": 275,
+        "score": 0.3622641509433962,
+        "survived": 169
+      },
+      "upstream-rtc_alarm_pending": {
+        "build_failure": 0,
+        "explicit_only_score": 0.4411764705882353,
+        "harness_error": 10,
+        "kill_cause": {
+          "case_vector": 135,
+          "virtual_timeout": 18,
+          "wall_cap": 5
+        },
+        "killed": 158,
+        "planned": 339,
+        "score": 0.48024316109422494,
+        "survived": 171
+      },
+      "upstream-rtc_time_counting": {
+        "build_failure": 0,
+        "explicit_only_score": 0.35172413793103446,
+        "harness_error": 2,
+        "kill_cause": {
+          "case_vector": 51,
+          "virtual_timeout": 10,
+          "wall_cap": 2
+        },
+        "killed": 63,
+        "planned": 159,
+        "score": 0.4012738853503185,
+        "survived": 94
+      }
+    }
+  },
+  "job_c": {
+    "baseline_matches_job_b": true,
+    "overall": {
+      "build_failure": 0,
+      "explicit_only_score": 0.3709677419354839,
+      "harness_error": 2,
+      "kill_cause": {
+        "case_vector": 69,
+        "virtual_timeout": 9
+      },
+      "killed": 78,
+      "planned": 197,
+      "score": 0.4,
+      "survived": 117
+    },
+    "premature_stored_verdicts": {
+      "harness_error": 2,
+      "killed": 9,
+      "survived": 4
+    },
+    "scheduled": 197
+  }
+}
