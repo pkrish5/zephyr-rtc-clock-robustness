@@ -1,0 +1,316 @@
+{
+ "rule": "V0 detects the 10-kHz fault iff coded budget < 32 s; V1b (20.824 s) detects whenever evaluable",
+ "scored_v0": 30,
+ "v0_matches": 30,
+ "v0_accepting": [
+  40.0,
+  40.0,
+  40.0,
+  40.0,
+  45.0,
+  60.0,
+  60.0,
+  60.0,
+  60.0,
+  60.0,
+  60.0,
+  60.0
+ ],
+ "v0_detecting": [
+  15.0,
+  15.0,
+  16.0,
+  20.0,
+  20.0,
+  20.0,
+  20.0,
+  20.0,
+  24.0,
+  25.0,
+  30.0,
+  30.0,
+  30.0,
+  30.0,
+  30.0,
+  30.0,
+  30.0,
+  30.0
+ ],
+ "v1b_evaluable": 32,
+ "v1b_detected": 32,
+ "unscored": [
+  "human-rtc_alarm_callback",
+  "human-rtc_alarm_pending",
+  "human-rtc_time_counting"
+ ],
+ "source_sha256": {
+  "notes/final_submission_2026-11-02_v1/phase3_package_v2/repair_primary_index.csv": "77486ecccc18b76acb1aea288c2e724a751d831b55bb62aed779a6ae6f06742e",
+  "analysis/rtc_padding_audit.csv": "ff808ebc775ed9b777f6ba38c0115d4fcd61678d34e01eed8e9731e3c2c2d80a"
+ },
+ "rows": [
+  {
+   "subject": "astra-range_absent-rtc_alarm_pending-r05",
+   "budget_s": 15.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_absent-rtc_time_counting-r01",
+   "budget_s": 40.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_absent-rtc_time_counting-r02",
+   "budget_s": 40.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_absent-rtc_time_counting-r03",
+   "budget_s": 60.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": null
+  },
+  {
+   "subject": "astra-range_absent-rtc_time_counting-r04",
+   "budget_s": 60.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_absent-rtc_time_counting-r05",
+   "budget_s": 60.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_present-rtc_time_counting-r01",
+   "budget_s": 20.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_present-rtc_time_counting-r02",
+   "budget_s": 30.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_present-rtc_time_counting-r03",
+   "budget_s": 20.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_present-rtc_time_counting-r04",
+   "budget_s": 24.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "astra-range_present-rtc_time_counting-r05",
+   "budget_s": 20.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "human-rtc_alarm_callback",
+   "budget_s": null,
+   "predicted_v0_detect": null,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "human-rtc_alarm_pending",
+   "budget_s": null,
+   "predicted_v0_detect": null,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "human-rtc_time_counting",
+   "budget_s": null,
+   "predicted_v0_detect": null,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "luna-range_absent-rtc_time_counting-r01",
+   "budget_s": 20.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "luna-range_absent-rtc_time_counting-r02",
+   "budget_s": 30.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "luna-range_absent-rtc_time_counting-r03",
+   "budget_s": 20.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "luna-range_absent-rtc_time_counting-r05",
+   "budget_s": 30.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "luna-range_present-rtc_time_counting-r01",
+   "budget_s": 60.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "luna-range_present-rtc_time_counting-r02",
+   "budget_s": 60.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "luna-range_present-rtc_time_counting-r03",
+   "budget_s": 60.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_absent-rtc_alarm_pending-r01",
+   "budget_s": 16.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_absent-rtc_alarm_pending-r03",
+   "budget_s": 15.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_absent-rtc_time_counting-r01",
+   "budget_s": 60.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_absent-rtc_time_counting-r02",
+   "budget_s": 30.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_absent-rtc_time_counting-r03",
+   "budget_s": 45.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_absent-rtc_time_counting-r04",
+   "budget_s": 25.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_absent-rtc_time_counting-r05",
+   "budget_s": 30.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_present-rtc_time_counting-r01",
+   "budget_s": 40.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_present-rtc_time_counting-r02",
+   "budget_s": 30.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_present-rtc_time_counting-r03",
+   "budget_s": 30.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_present-rtc_time_counting-r04",
+   "budget_s": 40.0,
+   "predicted_v0_detect": false,
+   "observed_v0_detect": false,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  },
+  {
+   "subject": "sol-range_present-rtc_time_counting-r05",
+   "budget_s": 30.0,
+   "predicted_v0_detect": true,
+   "observed_v0_detect": true,
+   "v0_evaluable": true,
+   "observed_v1b_detect": true
+  }
+ ]
+}
