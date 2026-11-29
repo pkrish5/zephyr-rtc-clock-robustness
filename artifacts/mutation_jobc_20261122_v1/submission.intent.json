@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-22T22:43:12.927430+00:00",
+  "head": "f91ef27ad62e69be42e55aca8e848fe08d0069d7",
+  "execution_sha256": "ed36f62fe6d92b166344611040f2090fd3e82dcc33d0f26871c06e19f5c071ee",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-A",
+    "CCR26073",
+    "-p",
+    "normal",
+    "-N",
+    "1",
+    "-n",
+    "128",
+    "-t",
+    "20:00:00",
+    "--chdir=/work/10970/pk23377/ls6/zephyr-rtc-clock-robustness",
+    "--output=/scratch/10970/pk23377/zephyr-rtc-clock-robustness/mutation-jobc-20261122-v1/slurm/jobc-%j.out",
+    "--error=/scratch/10970/pk23377/zephyr-rtc-clock-robustness/mutation-jobc-20261122-v1/slurm/jobc-%j.err",
+    "--export=ALL,RTC_REPO=/work/10970/pk23377/ls6/zephyr-rtc-clock-robustness",
+    "/work/10970/pk23377/ls6/zephyr-rtc-clock-robustness/notes/mutation_quality_2026-11-21_v1/jobc/job.sbatch"
+  ]
+}
