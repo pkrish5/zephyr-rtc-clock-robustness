@@ -1,0 +1,198 @@
+{
+ "renode_runs": 0,
+ "sets": {
+  "base": {
+   "attempts": 45,
+   "clock_sensitive": 3,
+   "cov_median": 0.7218543046357616,
+   "fast": [
+    0,
+    34,
+    0
+   ],
+   "mut_explicit_pooled": 0.3794383273537053,
+   "mut_median": 0.42038216560509556,
+   "mut_pooled": 0.4218533886583679,
+   "nonarrival": [
+    33,
+    33,
+    1
+   ],
+   "over_padded": [
+    7,
+    17
+   ],
+   "robust_all_102": 28,
+   "robust_misses": {
+    "over_padded": 7,
+    "total": 8,
+    "uncoded": 1
+   },
+   "robust_with_missing": 3,
+   "slow": [
+    26,
+    34,
+    0
+   ],
+   "slow_by_model": {
+    "astra": [
+     9,
+     15,
+     0
+    ],
+    "luna": [
+     4,
+     4,
+     0
+    ],
+    "sol": [
+     13,
+     15,
+     0
+    ]
+   },
+   "slow_complete": [
+    20,
+    28
+   ],
+   "slow_robust": [
+    23,
+    31
+   ],
+   "slow_robust_by_model": {
+    "astra": [
+     8,
+     14
+    ],
+    "luna": [
+     4,
+     4
+    ],
+    "sol": [
+     11,
+     13
+    ]
+   },
+   "usable": 34,
+   "usable_by_model": {
+    "astra": 15,
+    "luna": 4,
+    "sol": 15
+   }
+  },
+  "developer": {
+   "attempts": null,
+   "clock_sensitive": 3,
+   "cov_median": 0.7417218543046358,
+   "fast": [
+    0,
+    3,
+    0
+   ],
+   "mut_explicit_pooled": 0.3764367816091954,
+   "mut_median": 0.4012738853503185,
+   "mut_pooled": 0.422103861517976,
+   "nonarrival": [
+    3,
+    3,
+    0
+   ],
+   "robust_all_102": 0,
+   "robust_with_missing": 0,
+   "slow": [
+    3,
+    3,
+    0
+   ],
+   "usable": 3
+  },
+  "spec": {
+   "attempts": 45,
+   "clock_sensitive": 0,
+   "cov_median": 0.7119205298013245,
+   "fast": [
+    0,
+    32,
+    0
+   ],
+   "mut_explicit_pooled": 0.3712511560311798,
+   "mut_median": 0.42038216560509556,
+   "mut_pooled": 0.41807287845438984,
+   "nonarrival": [
+    32,
+    32,
+    0
+   ],
+   "over_padded": [
+    5,
+    13
+   ],
+   "robust_all_102": 27,
+   "robust_misses": {
+    "over_padded": 5,
+    "total": 9,
+    "uncoded": 4
+   },
+   "robust_with_missing": 5,
+   "slow": [
+    23,
+    32,
+    0
+   ],
+   "slow_by_model": {
+    "astra": [
+     14,
+     14,
+     0
+    ],
+    "luna": [
+     0,
+     3,
+     0
+    ],
+    "sol": [
+     9,
+     15,
+     0
+    ]
+   },
+   "slow_complete": [
+    19,
+    27
+   ],
+   "slow_robust": [
+    23,
+    32
+   ],
+   "slow_robust_by_model": {
+    "astra": [
+     14,
+     14
+    ],
+    "luna": [
+     0,
+     3
+    ],
+    "sol": [
+     9,
+     15
+    ]
+   },
+   "usable": 32,
+   "usable_by_model": {
+    "astra": 14,
+    "luna": 3,
+    "sol": 15
+   }
+  }
+ },
+ "sources": {
+  "analysis/rtc_padding_audit.csv": "ff808ebc775ed9b777f6ba38c0115d4fcd61678d34e01eed8e9731e3c2c2d80a",
+  "notes/final_submission_2026-11-02_v1/phase3_package_v2/original_fault_cells.csv": "c903bc4e45c8a2b7d1091090299ce7154fabe399ce5849ed56b1ad2fc9f29388",
+  "notes/final_submission_2026-11-02_v1/phase3_package_v2/per_suite.csv": "b987cb57379533578b49ee74f12b7eb8f4181760bbdf4ec7c8d62ad59a627c96",
+  "notes/final_submission_2026-11-02_v1/phase3_package_v2/yield_cells.csv": "66ea0d630ddf615627fd9f6f3a874317da800513d78b3a9a7388bfcd02ed9178",
+  "notes/mutation_quality_return_2026-11-28_v1/summary.json": "8d935fa3e12b7d86a1b73a8ca9bf546e1717ca237188b098419c8bd9a6315728"
+ },
+ "status": "PASS",
+ "table_sha256": "8ca288258e11381c257c5667ab25b6cfc233f93cc03eb3a0534e61d6c806fea7"
+}
