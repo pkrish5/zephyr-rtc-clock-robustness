@@ -1,0 +1,246 @@
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+\usepackage{booktabs}
+\usepackage{pgfplots}\usepgfplotslibrary{fillbetween}\pgfplotsset{compat=1.17}
+\emergencystretch=1.5em
+\raggedbottom
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\begin{document}
+
+\title[Clock-Sensitive Waits and Fault-Aware Repair]{Clock-Sensitive Waits and Fault-Aware Repair in Zephyr RTC Tests}
+\author{Pranav Krishnan}
+\affiliation{\institution{The University of Texas at Austin}\city{Austin}\state{Texas}\country{USA}}
+\author{Keshav Bhargava}
+\affiliation{\institution{The University of Texas at Austin}\city{Austin}\state{Texas}\country{USA}}
+
+\begin{abstract}
+Lengthening a timeout is a common fix for a failing test, but a longer wait can also let real faults pass. We study this trade-off for clock-dependent waits in Zephyr STM32 real-time-clock (RTC) tests run in the Renode simulator, where the low-speed oscillator may legally run at 17--47 kHz. The upstream counter test's 3-s wait fails at 44 of 102 legal rates. A naive 13-s wait and a 7.648-s wait derived from the slowest legal clock both pass all 102, yet they differ on faults: at the one boot phase tested, the 13-s wait accepts every out-of-range slow rate from 8 kHz up, while the derived wait rejects rates up to 12 kHz and accepts only 13--16 kHz. In a sweep, seven waits accept 0 to 8 of 12 out-of-envelope slow rates, monotonically in the wait; every outcome lies within the band predicted by a simple arrival-band analysis, at its detection-favorable edge. Applied post hoc to coded wait budgets, the same analysis predicts the 10-kHz outcome of all 30 generated suites in a 33-test repair cohort: six sensitive tests keep slow-fault detection, and shortening 11 over-padded tests adds it. Polling shortens tests without adding detection, extra oracle checks catch an alarm-offset fault, and no variant detects fast clocks. All results come from one simulator model.
+\end{abstract}
+\keywords{embedded testing, flaky tests, timing sensitivity, test repair, RTC, fault detection}
+\maketitle
+
+\section{Introduction}
+A test whose wait is tuned to one device's clock can fail on another legal device: it is flaky across a fleet even if it is deterministic on each board. Asynchronous waits are a leading cause of flaky tests~\cite{luo2014flaky,lam2020lifecycle}, and adding or lengthening a sleep is the simplest repair. A longer wait removes the failure, but it may also accept a genuinely broken clock. We ask: \textbf{when legal clock variation changes a test verdict, can we repair the timing assumption without weakening fault detection?}
+
+Our running example is Zephyr's counter test on the STM32F4 Discovery RTC. It requests a two-tick alarm, waits three simulated seconds and requires a callback. Slow but legal oscillators delay the callback past the assertion. Waiting 13 s removes those failures but also accepts an injected 10-kHz clock; a 7.648-s deadline derived from the slowest legal clock removes the same failures and still rejects that fault (Figure~\ref{fig:timeline}).
+
+\textbf{Research questions.} RQ1: Which legal-clock failures disappear after a wait repair, and which application failures remain? RQ2: How do deadline sizing, polling and added checks change fault detection and duration? RQ3: How well do clock-derived arrival bands predict which faulty rates a deadline accepts?
+
+\textbf{Contributions.} (1) An \emph{arrival-band analysis} that, from the tick target, prescaler, legal minimum and allowance, predicts which faulty clock rates a deadline accepts; (2) paired legal and fault evidence for the counter case, plus a seven-wait, 14-rate sweep in which every all-accept and all-reject prediction holds; and (3) a 33-test cohort in which the same analysis, applied to each generated suite's coded budget, predicts all 30 observed 10-kHz outcomes and separates six sensitive tests from 11 over-padded ones. The repairs are manually derived, rule-based variants, not an automated repair tool.
+
+\textbf{Connection to flaky tests.} Timing assumptions make tests unreliable across operating conditions~\cite{luo2014flaky,strandberg2020,rahman2024flakerake}. A consistent pass at one fixed frequency and failure at another is \emph{timing sensitivity}, not observed nondeterminism at one setting; Section~\ref{sec:context} finds no same-setting flakiness in six fixed cells.
+
+\section{Approach: Repair the Wait, Recheck the Oracle}
+\subsection{Arrival bands and right-sized deadlines}
+The pinned Zephyr v4.3.0 source~\cite{zephyrpinned} clocks the STM32F4 Discovery RTC from the low-speed internal oscillator (LSI), which DS8626 Rev 12 specifies at 17--47 kHz, 32 kHz typical~\cite{stm32f407datasheet}. With prescaler $P=128\times250=32000$, one counter tick ideally takes $P/f$ seconds at oscillator frequency $f$. A test that requests $n$ relative ticks waits between $nP/f$ and $(n+1)P/f$, because the driver adds one tick to compensate a partly elapsed second; where in that interval the alarm lands depends on its \emph{phase}. Test waits are timed by kernel uptime, whose CPU/SysTick clock stays fixed while only the RTC clock varies.
+
+A latest-arrival deadline $D$ therefore accepts a clock at $f$ \emph{at every phase} if $(n+1)P/f\le D$ and \emph{at some phase} if $nP/f\le D$. For $n=2$, rates at or above $96{,}000/D$ kHz are always accepted, rates below $64{,}000/D$ are always rejected, and rates between are phase-dependent (an arrival exactly at $D$ counts as accepted). Requiring every legal clock to pass gives the right-sized deadline in milliseconds
+\[
+D_{\rm ms}=\left\lceil1000\left((n+1)P/f_{\min}+A\right)\right\rceil,
+\]
+where $A$ is a delivery allowance. For $n=2$, $f_{\min}=17000$ Hz and $A=2$ s this is 7648 ms. The two seconds are an \textbf{unvalidated experimental allowance}, not a guaranteed interrupt-to-callback bound. Figure~\ref{fig:timeline} shows the evaluated build-time constant; a portable version would compute it from the configuration.
+
+\begin{figure}[t]
+\centering\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(235,100)
+% axis: 16 pt per simulated second, origin x=4
+\put(4,40){\rule{224pt}{0.5pt}}
+\put(4,37){\rule{0.5pt}{6pt}}\put(52,37){\rule{0.5pt}{6pt}}
+\put(126,37){\rule{0.5pt}{6pt}}\put(212,37){\rule{0.5pt}{6pt}}
+\multiput(126.1,44)(0,4){4}{\rule{0.3pt}{2pt}}
+\put(-6,26){\makebox(20,8){0}}
+\put(37,26){\makebox(30,8){3 s}}
+\put(106,26){\makebox(40,8){7.648 s}}
+\put(197,26){\makebox(30,8){13 s}}
+\put(37,15){\makebox(30,8){V0}}
+\put(106,15){\makebox(40,8){V1b/V2}}
+\put(182,15){\makebox(50,8){V1 (counter)}}
+\put(4,1){\makebox(224,8){simulated time after the alarm request (s)}}
+\put(64,82){\rule{30pt}{0.5pt}}
+\put(64,79){\rule{0.5pt}{6pt}}\put(94,79){\rule{0.5pt}{6pt}}
+\put(9,88){\makebox(140,8){17 kHz (legal min.): 3.765--5.647 s}}
+\put(106,58){\rule{51pt}{0.5pt}}
+\put(106,55){\rule{0.5pt}{6pt}}\put(157,55){\rule{0.5pt}{6pt}}
+\put(72,64){\makebox(120,8){10 kHz (fault): 6.4--9.6 s}}
+\end{picture}
+
+\smallskip
+\begin{minipage}{.98\columnwidth}\footnotesize
+\texttt{counter\_basic\_api/src/test\_counter.c}, line 692:
+\begin{verbatim}
+- k_busy_wait(1.5*counter_ticks_to_us(dev, ticks));
++ k_busy_wait(7648000U); /* (3P/f_min + A) s */
+\end{verbatim}
+\end{minipage}
+\caption{Counter arrival bands and the V1b wait-site change. Bars are ideal two-to-three-tick arrival intervals, not measured timestamps. The 17-kHz band ends before the right-sized deadline; the 10-kHz fault band straddles it, so its rejection is phase-dependent. V1 here is the counter's 13-s wait. The callback-count assertion is unchanged.}
+\Description{The three-second original deadline is before the legal slow-clock arrival band. The right-sized deadline is after that legal band but inside the ten-kilohertz fault band; the thirteen-second extension is after both.}
+\label{fig:timeline}
+\end{figure}
+
+\paragraph{The cohort's callback deadline.}
+The original three-task cohort waits for a ten-RTC-second target, ideally $320000/f$ s. At legal 17 kHz this takes 18.824 s, so its right-sized ceiling is \textbf{20.824 s}. The callback's \emph{original} 13-s wait (source lines 120 and 132) fails below an ideal 24.615 kHz. At 10 kHz the target ideally takes 32 s, beyond both callback deadlines.
+
+\subsection{Paired mechanical variants}
+\textbf{V0} is the original test. \textbf{V1}, naive extension, lengthens the wait without the clock contract: in the cohort it uses the larger of the original wait and 20.824 s, so it never shortens an overlong wait, and V1 keeps any later service stages, so one generated pending test waits up to 23.824 s in total. \textbf{V1b}, right-sizing, imposes the 20.824-second total ceiling while keeping the original fixed-sleep or polling strategy. \textbf{V2} keeps the ceiling and completion predicate but uses 20-ms state polling, latching the pending flag because reading it clears it. \textbf{V3} adds checks from the task specification: alarm-field readback, callback identity/calendar checks, or counting progress/monotonicity. Transformation rules were specified before repair builds.
+
+For the counter case, V1 waits 13 s, inherited before the repair runs from a conservative counter reference ($\lceil4\times32000/17000+5\rceil$ s); V1b waits 7.648 s; and V2 polls the callback count for at most 7.648 s. Because 13 s is one arbitrary generous choice, Section~\ref{sec:sweep} measures waits from 3 to 13 s. We compare all variants with archived V0 verdicts at the same 102 settings.
+
+Faults are injected separately: fast 64-kHz and slow 10-kHz oscillators, a nominal-clock \emph{nonarrival fault} that suppresses alarm delivery or freezes counting reads, and alarm-compare offsets of $-1$ or $+1$ RTC second. A \emph{detection} is an activated fault caught by an explicit assertion in the test.
+
+\section{Experimental Setup}
+\textbf{Subjects.} We purposively selected three upstream cases with visible timing windows: alarm callback, alarm pending and calendar counting. Full applications later gave \textbf{10 distinct runnable upstream case names} from 19 declared names: five runnable RTC API cases, four counter basic cases and one counter seconds case. Four distinct names have waiting-sensitive failures; we repaired the fourth, counter all-channels, in its full application. The repair cohort, fixed before repair builds, adds 30 generated suites with identifiable numeric wait budgets (27 counting, three pending), written by three LLMs under two prompts, with no generated callback suite.
+
+\textbf{Execution.} Renode v1.17.0~\cite{renodetime} sets the existing RTC model's \texttt{wakeupTimerFrequency} without model changes. Each run is a fresh process. The prespecified schedule has 100 shared integer-frequency settings plus two endpoints (17 and 47 kHz); jobs ran on TACC Lonestar6. F4, F767 (an F4 configuration replica) and F746 use 17--47 kHz; H753 uses 29.760--33.600 kHz~\cite{stm32h753datasheet}. All share \textbf{one existing Renode STM32F4 RTC model}. Counter applications use \textbf{non-stock RTC-only configurations}. F746 counter basic is excluded after an MPU fault, F072 after no test output, and the watchdog after no demonstrated reboot.
+
+\textbf{Terms and attribution.} A \emph{subject} is one test; a \emph{setting} one legal frequency; a \emph{slot} one subject at one setting; in the sweep, an \emph{arm} is one wait and a \emph{cell} one arm at one rate. Repeated runs at a fixed setting were identical (Section~\ref{sec:context}), so each cell has a single alarm phase that we did not vary; Section~\ref{sec:sweep} discusses what sets it. Same-input replays and task-specific \emph{references} (separate tests of the intended behavior with bounded waits) separate waiting defects from cleanup cascades and unresolved rate contracts. Capability skips and missing verdicts are never counted as passes; interrupted executions were recovered under a prespecified rule, and finalized harness errors remain missing. We did not vary delivery delay.
+
+\section{Results}
+\subsection{Counter all-channels: one repair, divergent fault response}\label{sec:counter}
+\texttt{counter\_basic.test\_all\_channels} waits 1.5 times its nominal two-tick conversion (3 s). It fails at 44 of 102 tested legal frequencies, including 17 kHz, where three ticks ideally need 5.647 s. The 13-s extension, 7.648-s right-sized wait and 7.648-s polling deadline each pass the same 102 settings (Table~\ref{tab:counter}). This is \textbf{one additional upstream case}, not 306 independent repairs.
+
+\begin{table}[t]
+\caption{F4 full counter application, 102 paired legal settings per variant. Cells are pass/fail/skip counts; only the all-channels wait was edited.}
+\label{tab:counter}\small\centering\setlength{\tabcolsep}{3pt}
+\input{tables/counter_course_v3.tex}
+\end{table}
+
+The application as a whole still fails. V0's all-channels failure skipped short-relative at 44 settings; once it runs, short-relative fails at 14 settings. Single-shot fails at 15 settings after repair, down from 44: 29 original failures disappear on paired runs. Seventeen full-application replays match the primary traces, and clean-state references pass for all 87 residual failing slots.
+
+At 10 kHz the variants diverge: \textbf{V1 loses detection, while V1b/V2 retain it}; all four variants accept the 64-kHz fault (the test passes), and replays agree. A rate control, specified before execution, brackets two counter reads with independent SysTick timestamps about ten seconds apart. All five nominal, three slow and three fast fresh processes meet their prespecified tick-count bands, with observed deltas of 10, 3 and 20 ticks, which qualifies the three injected rates in the model. An earlier five-tick control measured 16.040 s at 10 kHz, \textbf{18 ms above its prespecified bound}; we report that unexplained failure.
+
+\subsection{Deadline sweep: detection falls as the wait grows}\label{sec:sweep}
+A later prespecified job rebuilt the counter application with seven waits differing only at the edited site: 3 s, V1b's fixed and V2's polling 7.648 s, and fixed 6, 8, 10 and 13 s. Each arm ran once at 4--14 kHz in 1-kHz steps and at 16, 17 and 32 kHz: 98 fresh primary processes, of which 17 and 32 kHz are legal controls and the 12 lower rates are out-of-envelope slow faults. Beforehand, 35 nominal full applications (five per arm) passed; afterwards, one 10-kHz replay per arm matched its primary case vector, raw UART and normalized trace. No selected verdict is missing.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=4.1cm,xmin=2,xmax=14,ymin=0,ymax=12,
+ xlabel={Fixed wait $D$ (simulated s)},ylabel={Slow rates accepted (of 12)},
+ xtick={3,6,8,10,13},xticklabels={3,6,8,10,13},
+ extra x ticks={7.648},extra x tick labels={},
+ ytick={0,4,8,12},tick label style={font=\footnotesize},label style={font=\footnotesize},
+ legend style={font=\footnotesize,at={(0.02,0.98)},anchor=north west,draw=none,fill=white,fill opacity=0.85,text opacity=1},
+ legend cell align=left,grid=major,grid style={gray!20}]
+\addplot[name path=hi,draw=gray,dashed] coordinates{(2,0)(4,0)(4,1)(4.571,1)(4.571,2)(4.923,2)(4.923,3)(5.333,3)(5.333,4)(5.818,4)(5.818,5)(6.4,5)(6.4,6)(7.111,6)(7.111,7)(8,7)(8,8)(9.143,8)(9.143,9)(10.67,9)(10.67,10)(12.8,10)(12.8,11)(14,11)};
+\addplot[name path=lo,draw=black!60] coordinates{(2,0)(6,0)(6,1)(6.857,1)(6.857,2)(7.385,2)(7.385,3)(8,3)(8,4)(8.727,4)(8.727,5)(9.6,5)(9.6,6)(10.67,6)(10.67,7)(12,7)(12,8)(13.71,8)(13.71,9)(14,9)};
+\addplot[gray!25,forget plot] fill between[of=hi and lo];
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates{(3,0)(6,1)(7.648,3)(8,4)(10,6)(13,8)};
+\legend{Accepted at some phase,Accepted at every phase,Observed}
+\node[font=\footnotesize,anchor=south] at (axis cs:3,0.3) {V0};
+\node[font=\footnotesize,anchor=north west] at (axis cs:7.7,2.8) {V1b/V2 (7.648 s)};
+\node[font=\footnotesize,anchor=south east] at (axis cs:13,8.2) {V1};
+\end{axis}
+\end{tikzpicture}
+\caption{Deadline sweep. Out-of-envelope slow rates (4--14 and 16 kHz) accepted by each wait, with the predicted band shaded between rates accepted at every phase and at some phase. Every observation lies on the every-phase edge.}
+\Description{A step plot of slow rates accepted versus wait length. Observed points at 3, 6, 7.648, 8, 10 and 13 seconds accept 0, 1, 3, 4, 6 and 8 rates and all lie on the lower edge of the shaded predicted band.}
+\label{fig:sweep}
+\end{figure}
+
+\begin{table}[t]
+\caption{Counter sweep, 14 rates per wait. Ideal band: $[64{,}000/D,96{,}000/D]$ kHz. Last rej./first acc.: highest sampled rejected and lowest sampled accepted rate (kHz), including the legal 17 and 32 kHz; a bracket, not an exact threshold. Slow acc.: accepted out-of-envelope rates (4--14, 16 kHz). Sel.: pass/fail.}
+\label{tab:sweep}\small\centering\setlength{\tabcolsep}{3pt}
+\input{tables/counter_sweep_v1.tex}
+\end{table}
+
+\textbf{Detection falls monotonically as the wait grows}: the arms accept 0, 1, 3, 3, 4, 6 and 8 of the 12 slow rates (Figure~\ref{fig:sweep}, Table~\ref{tab:sweep}). Every lengthened wait passes 17 and 32 kHz, whereas the original fails 17 kHz. At 10 kHz, 13 s accepts, and both 7.648-s arms reject, reproducing Section~\ref{sec:counter} in fresh builds. Right-sizing still accepts 13, 14 and 16 kHz, all below the legal minimum. The 6-s wait accepts only 16 kHz, but it leaves 0.35 s over the ideal 17-kHz three-tick arrival and was not run on the 102-setting schedule.
+
+Before execution we classified each cell by its band. All 38 predicted rejections fail and all 38 predicted acceptances pass. All 22 phase-dependent cells, all in the six lengthened waits, also fail, so every observation lies on the always-accepted edge: arrival took more than 2.6--2.9 ideal ticks. The driver adds its extra tick unconditionally for relative alarms (\texttt{counter\_ll\_stm32\_rtc.c}, lines 531--536), and \texttt{CONFIG\_COUNTER\_RTC\_STM32\_SUBSECONDS} is unset in our builds, so one tick is one RTC second and arrival is $n+1$ ticks minus the elapsed fraction of the current second. These arrivals therefore mean that each alarm was set at most 10--40\% into a second, or that delivery latency added equivalent delay; the qualification below found late arrivals of that size. We cannot separate the two, so other phases may accept more slow rates. The original wait's 17--32-kHz bracket spans its whole band and is uninformative. Across all cases of the 98 applications, 147 pass, 185 fail and 746 skip.
+
+Two earlier attempts are retained. A controlled-phase qualification (84 processes) found 9 of 42 timing diagnostics outside the prespecified tolerance, all late, by 0.08--0.29 s. We did not widen that tolerance, so the controlled-phase sweep did not run. A first natural-phase attempt lost its records to a task-metadata defect and was rerun with identical sources and builds; its outcomes remain missing.
+
+\subsection{The band analysis across the cohort}\label{sec:cohort}
+\textbf{Six sensitive subjects.} The three upstream subjects and three generated pending suites fail at 26, 26, 17, 11, 13 and 13 of 100 seeded settings in V0, each also at one of two endpoints. After every repair, \textbf{each of the six subjects} passes all 102 legal settings with zero missing verdicts and retains its measured slow-fault detection. Their 612 shared subject-setting pairs give 500 passes and 112 failures in V0 and 612 passes in each repair; these are \textbf{six subjects, not 612 independent tests}, and the 112 original failing slots have passing task-specific references. The band analysis predicts this: the 10-kHz target takes 32 s, beyond every repaired deadline, so these subjects cannot separate the strategies.
+
+\textbf{Over-padded counting tests.} \textbf{Right-sizing adds 11 slow-fault detections} in generated counting subjects that never failed a legal setting. V1 retains V0's 21/33 slow-fault detections because it keeps long waits; V1b detects 32/32 evaluable slow faults, and the 32 common V1/V1b pairs retain 21 detections, gain 11 and lose none. All 11 gains are generated counting subjects with 102 V0 legal passes and no missing legal verdicts. They correct over-padding, defined as a wait budget above twice the ideal 17-kHz arrival (Table~\ref{tab:repairs}). Applied after the runs to each generated suite's source-coded budget (coded by one author and committed before the repair protocol was registered), the band analysis predicts these outcomes: the 12 suites with budgets of 40--60 s exceed the ideal 32-s arrival at 10 kHz and accept the fault in V0, the 18 with 15--30 s reject it, and the 20.824-s ceiling rejects it, by construction, in all 32 evaluable subjects (Figure~\ref{fig:cohort}). All 30 V0 predictions match. The check is weak: no budget lies between 30 and 40 s, so it confirms the side of the threshold, not its location, and the cruder $2\times$ over-padding rule classifies the suites identically.
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=3.1cm,xmin=10,xmax=65,ymin=-0.6,ymax=1.7,
+ xlabel={Coded wait budget of generated suite (s)},ytick={0,1},yticklabels={Detects,Accepts},
+ xtick={15,20.824,32,40,60},xticklabels={15,20.8,32,40,60},
+ tick label style={font=\footnotesize},label style={font=\footnotesize},grid=none,xtick pos=bottom,ytick pos=left]
+\addplot[black!50,dashed] coordinates{(32,-0.6)(32,1.7)};
+\addplot[black!50,dotted] coordinates{(20.824,-0.6)(20.824,1.7)};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates{(15,0)(16,0)(20,0)(24,0)(25,0)(30,0)(40,1)(45,1)(60,1)};
+\node[font=\footnotesize,anchor=north] at (axis cs:15,-0.12) {$\times2$};
+\node[font=\footnotesize,anchor=north] at (axis cs:20,-0.12) {$\times5$};
+\node[font=\footnotesize,anchor=north] at (axis cs:30,-0.12) {$\times8$};
+\node[font=\footnotesize,anchor=north] at (axis cs:40,0.88) {$\times4$};
+\node[font=\footnotesize,anchor=north] at (axis cs:60,0.88) {$\times7$};
+\node[font=\footnotesize,anchor=west] at (axis cs:32.5,1.45) {10-kHz arrival (32 s)};
+\node[font=\footnotesize,anchor=east] at (axis cs:20.3,1.45) {V1b ceiling};
+\end{axis}
+\end{tikzpicture}
+\caption{Post-hoc band check. Each generated suite's frozen, source-coded budget against its observed V0 response to the 10-kHz fault ($\times k$: $k$ suites at one budget). Budgets above the ideal 32-s arrival accept the fault; all 30 fall on the predicted side, but none lies between 30 and 40 s.}
+\Description{Dot plot. Suites with budgets of 15 to 30 seconds detect the fault; suites with budgets of 40 to 60 seconds accept it. A dashed line at 32 seconds separates them, and a dotted line marks the 20.824-second V1b ceiling.}
+\label{fig:cohort}
+\end{figure}
+
+
+\begin{table}[t]
+\caption{Full 33-subject cohort. Seed F/M: failures/missing of 3,300 slots. Fault cells: detections/evaluable; Slow: 10 kHz; Early/Late: $-1$/$+1$-s alarm-compare offsets in five alarm subjects. Early and Late are identical in every row. Fast-clock and nonarrival results are in the text.}
+\label{tab:repairs}\small\centering\setlength{\tabcolsep}{3pt}
+\input{tables/repairs_review_v6.tex}
+\end{table}
+
+V0 has 106 seeded and six endpoint failures. Every repair has zero observed legal failures, with 7/5/3/2 missing seeded outcomes for V1/V1b/V2/V3. All 458 primary assertion failures replay exactly, counting legal and fault runs of all five variants. Setting every missing outcome to pass or to fail leaves the six-subject and counter results unchanged; cohort-wide, V0-to-V1 legal improvements range from 112 to 121 slots (V0 has nine missing) with zero to seven possible regressions, and right-sizing has 11--12 possible gains and no losses.
+
+\textbf{Where analysis says detection must fail.} For the ten-second target, $D=20.824$ s accepts every rate above about 15.367 kHz, so a clock just below the legal 17-kHz minimum still passes. A latest-arrival check also cannot reject an early arrival: all measured 64-kHz probes are accepted.
+
+\subsection{Polling and added checks do different work}
+\textbf{Polling adds no paired slow-fault detection.} V2 detects the slow fault in 33/33 subjects, but all 32 common V1b/V2 pairs already detect it under V1b. Instead, polling shortens the upstream callback's median seeded whole-test duration from 42.0 s (V1b) to 20.75 s (V2); the pooled median is 11.0 s for every variant, and whole-test time is not callback latency. \textbf{Extra checks catch a programming error}: V0--V2 detect each alarm-offset sign in 4/5 applicable subjects, and V3 reaches 5/5 by adding detection in the upstream callback; because readback and calendar checks were added together, we cannot isolate either one's effect. Within the cohort, no detected fault becomes accepted between adjacent variants on common-evaluable pairs. Nonarrival is detected in 32/32 evaluable V0 subjects and 33/33 after repair. No fast-oscillator probe is detected (0/32 for V1b, 0/33 otherwise).
+
+\subsection{Context: scope, repeatability and test quality}\label{sec:context}\label{sec:generated}
+\textbf{Failure attribution.} Across 11 application/configuration combinations, 1,122 launches produce 3,022 passing, 470 failing and 3,138 capability-skipped case slots, with no missing primary case verdicts (Table~\ref{tab:expanded}). Waiting-sensitive names are 4/10 runnable names on F4 and its F767 replica, 3/6 on F746, and 0/10 on H753. F4 callback failures span sampled 17.000--23.673 kHz (passes 23.847--47.000) and counting failures 17.000--20.500 (passes 20.701--47.000); the counter all-channels band is 21.333--32.000 kHz, and we did not measure phase. Counter seconds fails over 17.000--26.168 and passes 27.086--47.000, but its rate references also fail, so it is an unresolved rate contract rather than a waiting defect. All 470 failing slots have references: 277 waiting references pass, 88 clean-state cascade references pass and 105 rate references fail. H753 has no observed failures in its narrower interval.
+
+\begin{table}[t]
+\caption{Distinct case names per configuration. Run: ever runnable; Skip: always capability-skipped; Wait, Cascade, Rate: failure categories. F767 replicates the F4 configuration and is not independent.}
+\label{tab:expanded}\small\centering\setlength{\tabcolsep}{3pt}
+\input{tables/expanded_course_v2.tex}
+\end{table}
+
+\textbf{Repeatability.} Unchanged full applications ran in 30 fresh processes per cell: the F4 callback fails 30/30 at 23.673 kHz and passes 30/30 at 23.847 and 32 kHz; counter all-channels fails 30/30 at 29.143 kHz and passes 30/30 at 29.352 and 32 kHz. All 180 outcomes match archived vectors, so there is no mixed verdict within these six cells.
+
+\textbf{Test quality of the original suites.} Of the generated suites, 66 of 90 attempts pass build, functional and repeated nominal gates. At nominal 32 kHz we scored first-order RTC-driver mutants after compiler-equivalence, duplicate and line-coverage filtering~\cite{jia2011mutation}. Median per-suite mutation scores are 40.1\% for three developer suites, 42.0\% for 34 base-prompt suites and 42.0\% for 32 clock-range-prompt suites; median driver line coverage is 74.2\%, 72.2\% and 71.2\%, respectively. We exclude 488 harness errors from 18,093 covered pairs; 30 selected kills replayed with matching outcomes. The clock-range prompt raises score in 10 of 32 matched pairs, lowers it in 18 and ties in four. Generated suites are thus comparable to developer suites on this measure, but the repair variants were not mutation-tested. Nominal-clock mutants cannot exercise wait sizing, which is why Sections~\ref{sec:counter}--\ref{sec:cohort} inject clock faults instead.
+
+\section{Discussion}
+\textbf{Answers.} \textbf{RQ1:} The counter case and six sensitive subjects pass every tested legal setting after repair; the counter application keeps downstream failures. \textbf{RQ2:} The deadline determines slow-fault detection: the 13-s wait accepts down to 8 kHz, the right-sized wait only down to 13 kHz, and over-padded cohort tests gain detection when shortened. Polling buys time (42.0 to 20.75 s), not detection; added checks buy alarm-offset detection. \textbf{RQ3:} All 76 sweep cells predicted to be all-accept or all-reject match, and the analysis predicts all 30 generated suites' 10-kHz outcomes. All 22 phase-dependent cells fall on the always-accepted edge, which the analysis permits but does not predict.
+
+\textbf{Practical guidance.} Derive waits from the worst-case legal clock rather than adding generous margins; this is what the 11 gains and the counter divergence reward. Justify the delivery allowance: no explicit interrupt-to-callback latency bound was found in 33 scanned files, and in the sweep the 7.648-s wait ($A=2$ s) accepts two more slow rates than the 6-s wait. Assert the programmed RTC target, not just eventual arrival. Checking early arrival against an independent time reference should catch fast clocks, but we have not evaluated that hypothesis.
+
+\textbf{Threats to validity.} \emph{Model fidelity:} all results come from one Renode RTC model; the rate control covers only 10, 32 and 64 kHz, 105 counter-seconds rate references fail, and late arrivals up to 0.29 s remain unexplained, so our findings concern this model, not silicon. \emph{Phase:} each sweep cell has one boot-determined phase, so phase-robust detection is not established. \emph{Selection:} subjects are purposive, the cohort favors identifiable wait budgets, and the 13-s counter V1 is one inherited choice; the sweep reduces but does not remove that dependence. \emph{Clock range:} an earlier context study perturbed the CPU's high-speed internal oscillator (HSI) by only $\pm1\%$, so it does not form a controlled HSI-versus-LSI comparison, and neither our range nor ST's documents establish a device-frequency distribution~\cite{st_an5067,st_an5126,st_rm0090}. \emph{Practice:} the board DTS selects LSI and a Bridle issue reports an STM32 counter-test timeout in device QA~\cite{bridle85}, but CI incidence is unknown. \emph{Coding:} one author coded wait sources and padding without blinding, and the $2\times$ over-padding cutoff is descriptive.
+
+\section{Related Work}
+Surveys organize flaky-test causes, detection and repair~\cite{parrysurvey}, and studies of open-source and industrial flaky tests identify asynchronous waits as a leading cause~\cite{luo2014flaky,lam2020lifecycle}; we measure what lengthening such waits costs in fault detection. Embedded studies show the relevance of timing and environment~\cite{strandberg2020}, and sleep-based waiting is catalogued as the \emph{Sleepy Test} smell~\cite{sleepy}. FlakeSync synchronizes critical and barrier points instead of sleeping~\cite{flakesync}, and TRaf chooses wait values from code similarity and change history~\cite{traf}; neither checks whether the repaired wait still rejects faulty timing. FlakeRake perturbs timing to reproduce failures~\cite{rahman2024flakerake}, whereas we vary a hardware clock across its legal range. Timeliness mutation testing injects timing faults to judge test adequacy~\cite{nilsson2004timeliness}; our clock and offset faults play that role for wait repairs. Mutation and oracle research more broadly motivate retaining defect sensitivity~\cite{jia2011mutation,barr2015oracle}.
+
+\section{Conclusion}
+Lengthening a clock-dependent wait can remove legal-clock failures while silently accepting broken clocks. In the counter case, a naive 13-s wait accepts slow faults down to 8 kHz, while a deadline derived from the slowest legal clock rejects them up to 12 kHz at the tested phase. A simple arrival-band analysis bounds every sweep outcome and predicts the cohort's 10-kHz outcomes; detection at other phases remains open. Whoever repairs a wait should derive it from the clock contract and recheck its oracle; fast-clock detection, hardware behavior and CI prevalence remain open.
+
+\section*{AI Use}
+LLMs generated the evaluated suites. Automated tooling assisted execution, auditing and manuscript preparation under author direction; the authors reviewed the evidence and take responsibility for the claims.
+
+\section*{Code and Data Availability}
+The \href{https://github.com/pkrish5/zephyr-rtc-clock-robustness}{repository} contains source, protocols and the data dictionary. The unchanged \href{https://github.com/pkrish5/zephyr-rtc-clock-robustness/releases/tag/course-submission-2026-11-03-v1}{original evidence release} contains archived records; the \href{https://github.com/pkrish5/zephyr-rtc-clock-robustness/releases/tag/course-paper-2026-11-12-v4}{counter/control supplement} accompanies the previous manuscript. \texttt{make tables} rebuilds eight original evidence tables without Renode. The \href{https://github.com/pkrish5/zephyr-rtc-clock-robustness/tree/course-paper-2026-11-21-v5}{v5 source tag} contains the sweep protocols and predictions; \texttt{make course-tables} reruns its claim audit. The v5 raw job archives and the later mutation-quality analysis and return are retained by the authors pending a public evidence release.
+
+\begin{thebibliography}{99}
+\bibitem{renodetime} Antmicro. n.d. Renode time framework documentation. Renode documentation (accessed 2026-11-04). \href{https://renode.readthedocs.io/en/latest/advanced/time_framework.html}{renode.readthedocs.io}
+\bibitem{barr2015oracle} Earl T. Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz, and Shin Yoo. 2015. The Oracle Problem in Software Testing: A Survey. \emph{IEEE Transactions on Software Engineering} 41, 5, 507--525. \href{https://doi.org/10.1109/TSE.2014.2372785}{doi:10.1109/TSE.2014.2372785}
+\bibitem{jia2011mutation} Yue Jia and Mark Harman. 2011. An Analysis and Survey of the Development of Mutation Testing. \emph{IEEE Transactions on Software Engineering} 37, 5, 649--678. \href{https://doi.org/10.1109/TSE.2010.62}{doi:10.1109/TSE.2010.62}
+\bibitem{lam2020lifecycle} Wing Lam, Kıvanç Muşlu, Hitesh Sajnani, and Suresh Thummalapenta. 2020. A Study on the Lifecycle of Flaky Tests. In \emph{Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering (ICSE)}, 1471--1482. \href{https://doi.org/10.1145/3377811.3381749}{doi:10.1145/3377811.3381749}
+\bibitem{luo2014flaky} Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, and Darko Marinov. 2014. An Empirical Analysis of Flaky Tests. In \emph{Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering}, 643--653. \href{https://doi.org/10.1145/2635868.2635920}{doi:10.1145/2635868.2635920}
+\bibitem{nilsson2004timeliness} Robert Nilsson, Jeff Offutt, and Sten F. Andler. 2004. Mutation-Based Testing Criteria for Timeliness. In \emph{Proceedings of the 28th Annual International Computer Software and Applications Conference (COMPSAC)}, 306--311. \href{https://doi.org/10.1109/CMPSAC.2004.1342848}{doi:10.1109/CMPSAC.2004.1342848}
+\bibitem{rahman2024flakerake} Shanto Rahman, Aaron Massey, Wing Lam, August Shi, and Jonathan Bell. 2024. Automatically Reproducing Timing-Dependent Flaky-Test Failures. In \emph{2024 IEEE Conference on Software Testing, Verification and Validation (ICST)}, 269--280. \href{https://doi.org/10.1109/ICST60714.2024.00032}{doi:10.1109/ICST60714.2024.00032}
+\bibitem{stm32f407datasheet} STMicroelectronics. 2026. STM32F405xx, STM32F407xx Datasheet. STMicroelectronics datasheet DS8626 Rev 12. \href{https://www.st.com/resource/en/datasheet/stm32f407vg.pdf}{st.com DS8626}
+\bibitem{strandberg2020} P. E. Strandberg, T. J. Ostrand, E. J. Weyuker, W. Afzal, and D. Sundmark. 2020. Intermittently Failing Tests in the Embedded Systems Domain. In \emph{Proceedings of the 29th ACM SIGSOFT International Symposium on Software Testing and Analysis}, 337--348. \href{https://doi.org/10.1145/3395363.3397359}{doi:10.1145/3395363.3397359}
+\bibitem{zephyrpinned} Zephyr Project. 2025. Zephyr RTOS v4.3.0 (release commit 3568e1b6d5cd). Zephyr Project source revision. \href{https://github.com/zephyrproject-rtos/zephyr/commit/3568e1b6d5cdd51a6b964a2a1d6d29200fea2056}{github.com/zephyrproject-rtos}
+\bibitem{st_an5067} STMicroelectronics. 2018. How to optimize STM32 MCUs internal RC oscillator accuracy. Application note AN5067, Rev 1. \href{https://www.st.com/resource/en/application_note/an5067-how-to-optimize-stm32-mcus-internal-rc-oscillator-accuracy-stmicroelectronics.pdf}{st.com AN5067}
+\bibitem{st_an5126} STMicroelectronics. 2023. How to calibrate internal oscillators on STM32G0 MCUs. Application note AN5126, Rev 2. \href{https://www.st.com/resource/en/application_note/an5126-how-to-calibrate-internal-oscillators-on-stm32g0-mcus-stmicroelectronics.pdf}{st.com AN5126}
+\bibitem{st_rm0090} STMicroelectronics. 2024. STM32F4 reference manual RM0090, Rev 21, Sec. 6.2.11. \href{https://www.st.com/resource/en/reference_manual/rm0090-stm32f4xx-reference-manual-stmicroelectronics.pdf}{st.com RM0090}
+\bibitem{stm32h753datasheet} STMicroelectronics. 2026. STM32H753xI datasheet DS12117, Rev 10, Tables 38 and 135 (revision V). \href{https://www.st.com/resource/en/datasheet/stm32h753zi.pdf}{st.com DS12117}
+\bibitem{flakesync} Shanto Rahman and August Shi. 2024. FlakeSync: Automatically Repairing Async Flaky Tests. In \emph{Proceedings of the 46th IEEE/ACM International Conference on Software Engineering (ICSE)}, 1--12. \href{https://doi.org/10.1145/3597503.3639115}{doi:10.1145/3597503.3639115}
+\bibitem{traf} Yu Pei, Jeongju Sohn, Sarra Habchi, and Mike Papadakis. 2025. Non-Flaky and Nearly-Optimal Time-based Treatment of Asynchronous Wait Web Tests. \emph{ACM Transactions on Software Engineering and Methodology} 34, 2, 1--29. \href{https://doi.org/10.1145/3695989}{doi:10.1145/3695989}
+\bibitem{parrysurvey} Owain Parry, Gregory M. Kapfhammer, Michael Hilton, and Phil McMinn. 2022. A Survey of Flaky Tests. \emph{ACM Transactions on Software Engineering and Methodology} 31, 1, 1--74. \href{https://doi.org/10.1145/3476105}{doi:10.1145/3476105}
+\bibitem{sleepy} Anthony Peruma, Khalid Almalki, Christian D. Newman, Mohamed Wiem Mkaouer, Ali Ouni, and Fabio Palomba. 2019. On the Distribution of Test Smells in Open Source Android Applications: An Exploratory Study. In \emph{Proceedings of the 29th Annual International Conference on Computer Science and Software Engineering (CASCON)}, 193--202. \href{https://testsmells.org/assets/publications/CASCON2019_TechnicalPaper.pdf}{testsmells.org}
+\bibitem{bridle85} GitHub user rexut. 2023. [BUG] Zephyr counter driver test fails. Bridle issue 85 (opened 2023-03-26, closed 2023-06-15). \href{https://github.com/tiacsys/bridle/issues/85}{github.com/tiacsys/bridle/issues/85}
+\end{thebibliography}
+\end{document}

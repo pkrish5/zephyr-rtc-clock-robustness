@@ -1,0 +1,109 @@
+{
+ "cells": {
+  "all/all": {
+   "coded": 30,
+   "flips": 3,
+   "mut_median": 0.42038216560509556,
+   "n": 66,
+   "over": 12,
+   "slow": 49,
+   "slow_ev": 66
+  },
+  "all/range_absent": {
+   "coded": 17,
+   "flips": 3,
+   "mut_median": 0.42038216560509556,
+   "n": 34,
+   "over": 7,
+   "slow": 26,
+   "slow_ev": 34
+  },
+  "all/range_present": {
+   "coded": 13,
+   "flips": 0,
+   "mut_median": 0.42038216560509556,
+   "n": 32,
+   "over": 5,
+   "slow": 23,
+   "slow_ev": 32
+  },
+  "astra/range_absent": {
+   "coded": 6,
+   "flips": 1,
+   "mut_median": 0.42201834862385323,
+   "n": 15,
+   "over": 5,
+   "slow": 9,
+   "slow_ev": 15
+  },
+  "astra/range_present": {
+   "coded": 5,
+   "flips": 0,
+   "mut_median": 0.42660550458715596,
+   "n": 14,
+   "over": 0,
+   "slow": 14,
+   "slow_ev": 14
+  },
+  "developer": {
+   "flips": 3,
+   "mut_median": 0.4012738853503185,
+   "n": 3,
+   "slow": 3,
+   "slow_ev": 3
+  },
+  "luna/range_absent": {
+   "coded": 4,
+   "flips": 0,
+   "mut_median": 0.42258064516129035,
+   "n": 4,
+   "over": 0,
+   "slow": 4,
+   "slow_ev": 4
+  },
+  "luna/range_present": {
+   "coded": 3,
+   "flips": 0,
+   "mut_median": 0.4258064516129032,
+   "n": 3,
+   "over": 3,
+   "slow": 0,
+   "slow_ev": 3
+  },
+  "sol/range_absent": {
+   "coded": 7,
+   "flips": 2,
+   "mut_median": 0.4140127388535032,
+   "n": 15,
+   "over": 2,
+   "slow": 13,
+   "slow_ev": 15
+  },
+  "sol/range_present": {
+   "coded": 5,
+   "flips": 0,
+   "mut_median": 0.4066666666666667,
+   "n": 15,
+   "over": 2,
+   "slow": 9,
+   "slow_ev": 15
+  }
+ },
+ "clock_sensitive_suites": [
+  "astra-range_absent-rtc_alarm_pending-r05",
+  "sol-range_absent-rtc_alarm_pending-r01",
+  "sol-range_absent-rtc_alarm_pending-r03"
+ ],
+ "fisher_two_sided": {
+  "clock_flip": 0.23916083916083916,
+  "slow_detection": 0.7807191835534145
+ },
+ "renode_runs": 0,
+ "sources": {
+  "analysis/rtc_padding_audit.csv": "ff808ebc775ed9b777f6ba38c0115d4fcd61678d34e01eed8e9731e3c2c2d80a",
+  "notes/final_submission_2026-11-02_v1/phase3_package_v2/per_suite.csv": "b987cb57379533578b49ee74f12b7eb8f4181760bbdf4ec7c8d62ad59a627c96",
+  "notes/mutation_quality_return_2026-11-28_v1/summary.json": "8d935fa3e12b7d86a1b73a8ca9bf546e1717ca237188b098419c8bd9a6315728"
+ },
+ "status": "PASS",
+ "table_sha256": "51ee70e5d4851ea1d52d00f9357ea552c4b1fe458bf98ff5339558229c001d4e"
+}
