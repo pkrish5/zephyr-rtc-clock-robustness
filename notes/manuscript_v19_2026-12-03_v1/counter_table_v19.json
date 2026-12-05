@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "source": "paper/draft/tables/counter_course_v3.tex",
+  "source_sha256": "82ca445dbae277dc9e018a9f6950b349dadc75b4dd59a6277332355a940fa54a",
+  "table": "paper/draft/tables/counter_course_v4.tex",
+  "table_sha256": "d26f39e5b319cbe60af130e8512e48ba36a5532092451698fc566043ea69fa65"
+}
