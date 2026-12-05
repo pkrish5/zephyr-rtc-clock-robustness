@@ -385,7 +385,8 @@ check('Abstract counter contrast: both repairs pass 102 legal settings, accept 8
       ['13-s and 7.648-s repairs both pass all 102 legal settings, yet accept 8 and 3 of 12 too-slow rates at the observed phases'],[SWT,HERE/'counter_table_audit.json'])
 check('Conclusion: right-sizing adds slow-fault detection to 11 generated tests',len(gain['gained']),11,['added slow-fault detection to 11 generated tests'],[P/'repair_primary_index.csv'])
 check('Abstract LLM result qualified by qualification gate',[stats['prompt_cells']['range_absent']['flips'],stats['prompt_cells']['range_absent']['suites'],stats['prompt_cells']['range_present']['flips'],stats['prompt_cells']['range_present']['suites']],[3,34,0,32],
-      ['that passed qualification, 3/34 from a base prompt (RQ2) and 0/32 from a clock-spec prompt (RQ3) fail a legal clock'],[P/'statistics.json'])
+      ['we observed failures at legal clock speeds in 3/34 qualified base-prompt suites (RQ2) and 0/32 qualified clock-spec suites (RQ3)'],[P/'statistics.json'])
+assert 'for each configuration, the two endpoints of its legal interval' in tex and 'two endpoints (17 and 47 kHz)' not in tex
 assert 'Every fixed-setting repetition we examined produced the same verdict' in tex and 'every repetition we ran at a fixed clock speed gave the same answer' in tex
 for _old in ('depends only on the prescaler and tick count','too close to it to separate','rarely fail on a legal clock','give the same result every time','gives the same answer every time','(40.1\\%, 42.0\\%, 42.0\\%)'):
     assert _old not in tex,_old

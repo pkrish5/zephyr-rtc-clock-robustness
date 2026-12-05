@@ -2179,7 +2179,7 @@
     {
       "claim": "Abstract LLM result qualified by qualification gate",
       "manuscript_tokens": [
-        "that passed qualification, 3/34 from a base prompt (RQ2) and 0/32 from a clock-spec prompt (RQ3) fail a legal clock"
+        "we observed failures at legal clock speeds in 3/34 qualified base-prompt suites (RQ2) and 0/32 qualified clock-spec suites (RQ3)"
       ],
       "source_sha256": {
         "notes/final_submission_2026-11-02_v1/phase3_package_v2/statistics.json": "46944a8a5c3388a3e21286d0f39617ba0b39835a2958a58be5a4cab93db2edbf"
@@ -2194,7 +2194,7 @@
   ],
   "citation_keys_resolve": 23,
   "counter_table_hash_matches": true,
-  "manuscript_sha256": "850162a194c33fb39cbc154d60b2d9ab32acd220b4b2ac6ffb5d3f83afcdfab8",
+  "manuscript_sha256": "b7455aecd12aa278f365eb713c63748cad149cedb66c85c38a6887d4c1b9e370",
   "numeric_claims": 104,
   "original_table_hashes_match": 8,
   "quality_by_set_table_hash_matches": true,
