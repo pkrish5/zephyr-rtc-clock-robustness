@@ -995,7 +995,7 @@
     {
       "claim": "Right-sizing accepted slow rates",
       "manuscript_tokens": [
-        "Right-sizing still accepts 13, 14 and 16 kHz"
+        "right-sizing still accepts 13, 14 and 16 kHz"
       ],
       "source_sha256": {
         "notes/counter_natural_recovery_2026-11-20_v1/report-3598828-v1/primary_cells.csv": "bd62bc26e07a66015a7fa516280b5e7897a9ef78694d83b1c7e4f51491485f3c"
@@ -1071,7 +1071,7 @@
     {
       "claim": "Six-second margin over 17-kHz three-tick arrival",
       "manuscript_tokens": [
-        "leaves 0.35 s over the ideal 17-kHz three-tick arrival"
+        "leaves only 0.35 s over the ideal 17-kHz three-tick arrival"
       ],
       "source_sha256": {
         "notes/counter_natural_recovery_2026-11-20_v1/report-3598828-v1/summary.json": "2a8e613cf806b01de6d51dacb817aabd03d17a4efab61d148cad97f25ceeca3c"
@@ -1914,7 +1914,7 @@
       "manuscript_tokens": [
         "the miss rates depend on one hand-picked fault speed, 10 kHz",
         "not statistically distinguishable",
-        "over all usable suites"
+        "while mutation scores are similar across the three sets"
       ],
       "source_sha256": {
         "analysis/rtc_padding_audit.csv": "ff808ebc775ed9b777f6ba38c0115d4fcd61678d34e01eed8e9731e3c2c2d80a"
@@ -2132,12 +2132,70 @@
         27,
         1.0
       ]
+    },
+    {
+      "claim": "Six-second wait rejects 13 and 14 kHz, passes 16, 17 and 32 kHz",
+      "manuscript_tokens": [
+        "A 6-s wait rejects 13 and 14 kHz and passes 17 and 32 kHz",
+        "leaves only 0.35 s over the ideal 17-kHz three-tick arrival and was not run on the 102-setting schedule"
+      ],
+      "source_sha256": {
+        "paper/draft/tables/counter_sweep_v1.tex": "9088ab8f09917cd49608735a4ff4ad1d4c9f91ef5bab6824d8289e787e179421"
+      },
+      "value": [
+        "14 / 16",
+        "1",
+        "3/11"
+      ]
+    },
+    {
+      "claim": "Abstract counter contrast: both repairs pass 102 legal settings, accept 8 and 3 of 12 slow rates",
+      "manuscript_tokens": [
+        "13-s and 7.648-s repairs both pass all 102 legal settings, yet accept 8 and 3 of 12 too-slow rates at the observed phases"
+      ],
+      "source_sha256": {
+        "notes/course_counter_2026-11-11_v1/counter_table_audit.json": "4c83fde969e9e844c1a91816f3c0d2682701f7715376f909913bb94f4f4c21a0",
+        "paper/draft/tables/counter_sweep_v1.tex": "9088ab8f09917cd49608735a4ff4ad1d4c9f91ef5bab6824d8289e787e179421"
+      },
+      "value": [
+        "8",
+        "3",
+        [
+          102,
+          102
+        ]
+      ]
+    },
+    {
+      "claim": "Conclusion: right-sizing adds slow-fault detection to 11 generated tests",
+      "manuscript_tokens": [
+        "added slow-fault detection to 11 generated tests"
+      ],
+      "source_sha256": {
+        "notes/final_submission_2026-11-02_v1/phase3_package_v2/repair_primary_index.csv": "77486ecccc18b76acb1aea288c2e724a751d831b55bb62aed779a6ae6f06742e"
+      },
+      "value": 11
+    },
+    {
+      "claim": "Abstract LLM result qualified by qualification gate",
+      "manuscript_tokens": [
+        "that passed qualification, 3/34 from a base prompt (RQ2) and 0/32 from a clock-spec prompt (RQ3) fail a legal clock"
+      ],
+      "source_sha256": {
+        "notes/final_submission_2026-11-02_v1/phase3_package_v2/statistics.json": "46944a8a5c3388a3e21286d0f39617ba0b39835a2958a58be5a4cab93db2edbf"
+      },
+      "value": [
+        3,
+        34,
+        0,
+        32
+      ]
     }
   ],
   "citation_keys_resolve": 23,
   "counter_table_hash_matches": true,
-  "manuscript_sha256": "2fbd61d38df0a037ee2db41119128b849f4a53c0bd6d21f66a79210af082048f",
-  "numeric_claims": 100,
+  "manuscript_sha256": "850162a194c33fb39cbc154d60b2d9ab32acd220b4b2ac6ffb5d3f83afcdfab8",
+  "numeric_claims": 104,
   "original_table_hashes_match": 8,
   "quality_by_set_table_hash_matches": true,
   "raw_records_mutated": false,

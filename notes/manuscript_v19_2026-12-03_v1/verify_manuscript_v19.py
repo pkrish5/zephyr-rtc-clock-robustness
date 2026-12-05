@@ -17,7 +17,7 @@ checks=[]; MISSES=[]
 # v15-v17: Section 6 plain-language pass, readability fixes and active voice (2026-12-01). These manuscript tokens belong to details moved
 # out of the prose into Tables 3-5 or the repository; their values are still asserted, only the
 # token-presence check is skipped.
-DROPPED_TOKENS=['the 13-s wait misses the fault and both 7.648-s waits detect it','leaves 0.35 s over the ideal 17-kHz three-tick arrival','106 seeded', '7/5/3/2 missing', 'six endpoint failures', 'Every repair has zero observed legal failures', '33/33', 'all 32 common V1b/V2 pairs already detect it', '0/32 for V1b, 0/33 otherwise', '32/32 evaluable V0 subjects and 33/33 after repair', 'All 458 primary assertion failures replay exactly', '112 original failing slots have passing task-specific references', 'Seventeen full-application replays match the primary traces', 'All five nominal, three slow and three fast fresh processes', '10, 3 and 20 ticks', '98 fresh primary processes', '35 nominal full applications', 'one 10-kHz replay per arm matched', 'No selected verdict is missing', 'more than 2.6--2.9 ideal ticks', '17--32-kHz bracket spans its whole band', '147 pass, 185 fail and 746 skip', 'controlled-phase qualification (84 processes)', 'We did not widen that tolerance','16.040 s','18 ms above its prespecified bound','unexplained failure','9 of 42 timing diagnostics','all late, by 0.08--0.29 s','lost its records to a task-metadata defect','its outcomes remain missing','37.6\\%, 37.9\\% and 37.1\\%']
+DROPPED_TOKENS=['the 13-s wait misses the fault and both 7.648-s waits detect it','106 seeded', '7/5/3/2 missing', 'six endpoint failures', 'Every repair has zero observed legal failures', '33/33', 'all 32 common V1b/V2 pairs already detect it', '0/32 for V1b, 0/33 otherwise', '32/32 evaluable V0 subjects and 33/33 after repair', 'All 458 primary assertion failures replay exactly', '112 original failing slots have passing task-specific references', 'Seventeen full-application replays match the primary traces', 'All five nominal, three slow and three fast fresh processes', '10, 3 and 20 ticks', '98 fresh primary processes', '35 nominal full applications', 'one 10-kHz replay per arm matched', 'No selected verdict is missing', 'more than 2.6--2.9 ideal ticks', '17--32-kHz bracket spans its whole band', '147 pass, 185 fail and 746 skip', 'controlled-phase qualification (84 processes)', 'We did not widen that tolerance','16.040 s','18 ms above its prespecified bound','unexplained failure','9 of 42 timing diagnostics','all late, by 0.08--0.29 s','lost its records to a task-metadata defect','its outcomes remain missing','37.6\\%, 37.9\\% and 37.1\\%']
 def check(claim,actual,expected,tokens,paths):
  assert actual==expected,(claim,actual,expected)
  miss=[t for t in tokens if t not in tex and t not in DROPPED_TOKENS]
@@ -156,10 +156,10 @@ check('Sweep run accounting',[sw['counts']['nominal']['selected'],sw['counts']['
 check('Sweep predictions vs outcomes',sorted(Counter((c['ideal_class'],c['selected']) for c in cells).items()),[(('all_accept','pass'),38),(('all_reject','fail'),38),(('phase_dependent','fail'),22)],['All 38 predicted rejections fail and all 38 predicted acceptances pass','All 22 phase-dependent cells, all in the six lengthened waits, also fail','All 76 sweep cells predicted'],[NR/'report-3598828-v1/primary_cells.csv',NR/'PREDICTIONS.json'])
 check('Lengthened-wait transitions imply >2.6--2.9 ticks',[round(arms[a]['deadline_s']*arms[a]['last_sampled_rejected_hz']/32000,2) for a in order[1:]],[2.62,2.87,2.87,2.75,2.81,2.84],['more than 2.6--2.9 ideal ticks','17--32-kHz bracket spans its whole band'],[SW])
 check('Monotonic slow-rate acceptance',[arms[a]['slow_faults_accepted'] for a in order],[0,1,3,3,4,6,8],['accept 0, 1, 3, 3, 4, 6 and 8 of the 12 slow rates','0 to 8 of 12 too-slow rates'],[SW])
-check('Right-sizing accepted slow rates',[int(c['frequency_hz']) for c in cells if c['arm']=='derived_fixed' and c['selected']=='pass' and int(c['frequency_hz'])<17000],[13000,14000,16000],['Right-sizing still accepts 13, 14 and 16 kHz'],[NR/'report-3598828-v1/primary_cells.csv'])
+check('Right-sizing accepted slow rates',[int(c['frequency_hz']) for c in cells if c['arm']=='derived_fixed' and c['selected']=='pass' and int(c['frequency_hz'])<17000],[13000,14000,16000],['right-sizing still accepts 13, 14 and 16 kHz'],[NR/'report-3598828-v1/primary_cells.csv'])
 check('Legal controls and 10-kHz reproduction',[[arms[a]['legal_control_outcomes'] for a in order],[next(c['selected'] for c in cells if c['arm']==a and c['frequency_hz']=='10000') for a in ['deadline_13','derived_fixed','derived_poll']]],[[{'17000':'fail','32000':'pass'}]+[{'17000':'pass','32000':'pass'}]*6,['pass','fail','fail']],['whereas the original fails 17 kHz','the 13-s wait misses the fault and both 7.648-s waits detect it'],[SW])
 check('Sweep case-slot accounting',sw['counts']['primary']['case_counts'],{'pass':147,'fail':185,'skip':746,'missing':0},['147 pass, 185 fail and 746 skip'],[SW])
-check('Six-second margin over 17-kHz three-tick arrival',round(6-3*32000/17000,2),0.35,['leaves 0.35 s over the ideal 17-kHz three-tick arrival'],[SW])
+check('Six-second margin over 17-kHz three-tick arrival',round(6-3*32000/17000,2),0.35,['leaves only 0.35 s over the ideal 17-kHz three-tick arrival'],[SW])
 assert '\\input{tables/counter_sweep_v1.tex}' in tex
 QD=ROOT/'notes/counter_phase_qualification_2026-11-17_v1/timing_diagnosis_3589708_v1.json';qd=json.loads(QD.read_text())
 QV=ROOT/'notes/counter_phase_qualification_2026-11-17_v1/verified-3589708-v1/qualification.json';qv=json.loads(QV.read_text())
@@ -309,7 +309,7 @@ _slow={tuple(r['version_id'].rsplit('--',1)):r for r in read(P/'repair_primary_i
 _sub=sorted({k[0] for k in _slow}); _m0=[i for i in _sub if _slow[i,'V0']['detected']!='True']
 check('V0 slow misses and V1b gains',[len(_m0),sum(_slow[i,'V1b']['detected']=='True' for i in _m0),sum(_slow[i,'V1b']['evaluable']!='True' for i in _m0),sum(_slow[i,'V1']['detected']=='True' for i in _m0)],[12,11,1,0],
       ['lets 11 of 12 over-padded tests (one result missing) detect a slow fault they missed','Only right-sizing also adds slow-fault detection'],[P/'repair_primary_index.csv'])
-check('Fault-speed caveat and wording',[fault_hz],[10000],['the miss rates depend on one hand-picked fault speed, 10 kHz','not statistically distinguishable','over all usable suites'],[PAD])
+check('Fault-speed caveat and wording',[fault_hz],[10000],['the miss rates depend on one hand-picked fault speed, 10 kHz','not statistically distinguishable','while mutation scores are similar across the three sets'],[PAD])
 # --- v19 additions (2026-12-03): independent-review must-fixes
 _s2=read(S)
 _cond=[r for r in _s2 if int(r['skip_count']) and int(r['pass_count'])+int(r['fail_count'])]
@@ -378,6 +378,17 @@ assert 'fault-aware right-sizing' in tex and '\\textbf{Answers.} \\textbf{RQ1:}'
 _dts=(ROOT/'subjects/upstream/zephyr/boards/st/stm32f4_disco/stm32f4_disco.dts').read_text()
 assert re.search(r'&clk_hse \{\s*clock-frequency = <DT_FREQ_M\(8\)>;',_dts) and re.search(r'&pll \{[^}]*clocks = <&clk_hse>;',_dts,re.S)
 assert 'The CPU runs from an 8-MHz crystal (HSE) through the PLL' in tex and "factory-trims the CPU's clock (HSI)" not in tex
+SWT=ROOT/'paper/draft/tables/counter_sweep_v1.tex'; _sw={l.split(' & ')[0]:l.split(' & ') for l in SWT.read_text().splitlines() if ' & ' in l and l[0].isdigit()}
+check('Six-second wait rejects 13 and 14 kHz, passes 16, 17 and 32 kHz',[_sw['6 s'][2].strip(),_sw['6 s'][3].strip(),_sw['6 s'][4].strip(' \\')],['14 / 16','1','3/11'],
+      ['A 6-s wait rejects 13 and 14 kHz and passes 17 and 32 kHz','leaves only 0.35 s over the ideal 17-kHz three-tick arrival and was not run on the 102-setting schedule'],[SWT])
+check('Abstract counter contrast: both repairs pass 102 legal settings, accept 8 and 3 of 12 slow rates',[_sw['13 s (V1)'][3].strip(),_sw['7.648 s (V1b)'][3].strip(),[cc[k][allcase]['pass'] for k in ['V1','V1b']]],['8','3',[102,102]],
+      ['13-s and 7.648-s repairs both pass all 102 legal settings, yet accept 8 and 3 of 12 too-slow rates at the observed phases'],[SWT,HERE/'counter_table_audit.json'])
+check('Conclusion: right-sizing adds slow-fault detection to 11 generated tests',len(gain['gained']),11,['added slow-fault detection to 11 generated tests'],[P/'repair_primary_index.csv'])
+check('Abstract LLM result qualified by qualification gate',[stats['prompt_cells']['range_absent']['flips'],stats['prompt_cells']['range_absent']['suites'],stats['prompt_cells']['range_present']['flips'],stats['prompt_cells']['range_present']['suites']],[3,34,0,32],
+      ['that passed qualification, 3/34 from a base prompt (RQ2) and 0/32 from a clock-spec prompt (RQ3) fail a legal clock'],[P/'statistics.json'])
+assert 'Every fixed-setting repetition we examined produced the same verdict' in tex and 'every repetition we ran at a fixed clock speed gave the same answer' in tex
+for _old in ('depends only on the prescaler and tick count','too close to it to separate','rarely fail on a legal clock','give the same result every time','gives the same answer every time','(40.1\\%, 42.0\\%, 42.0\\%)'):
+    assert _old not in tex,_old
 for _old in ('capability-skipped','but not when','still fail for unrelated reasons','incomplete verdicts prevent','the naive fix','Does adding the clock specification','make tables','\\begin{verbatim}','doi.org','catch','over-long','overlong','over-wait','Clock spec}','21.333--32.000','42.0 s (V1b)','(37.6 s)','20.8-s','after repair (29','tested legal frequencies'):
     assert _old not in tex,_old
 assert tex.count('\\begin{lstlisting}')==2 and 'Selected developer tests' in tex
