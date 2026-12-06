@@ -1,12 +1,12 @@
-# Clock-Sensitive Waits and Fault-Aware Repair in Zephyr RTC Tests
+# Clock-Sensitive Waits in Developer and LLM-Generated Zephyr RTC Tests
 
-> Current course paper: [manuscript v5 source and PDF](paper/draft/main.pdf) (2026-11-21, not yet released), adding a natural-phase counter deadline sweep ([report](notes/counter_natural_recovery_2026-11-20_v1/report-3598828-v1/REPORT.md)). The latest released manuscript is [v4 (2026-11-12)](https://github.com/pkrish5/zephyr-rtc-clock-robustness/releases/tag/course-paper-2026-11-12-v4); the original evidence release is unchanged and contains an older PDF. `make course-tables` rebuilds every table and runs the [v5 claim audit](notes/manuscript_v5_2026-11-21_v1/CLAIM_AUDIT.md); `make counter-sweep` checks the sweep table alone.
+> Final course paper: [source](paper/draft/main_v6.tex) and [PDF](paper/draft/main_v6.pdf) (2026-12-06). `python3 notes/manuscript_v19_2026-12-03_v1/verify_manuscript_v19.py` checks its numeric claims and tables against the stored evidence without Renode. [`paper/draft/main.tex`](paper/draft/main.tex) is the older v5 draft (2026-11-21), which added the natural-phase counter deadline sweep ([report](notes/counter_natural_recovery_2026-11-20_v1/report-3598828-v1/REPORT.md)). The latest released manuscript is [v4 (2026-11-12)](https://github.com/pkrish5/zephyr-rtc-clock-robustness/releases/tag/course-paper-2026-11-12-v4); the original evidence release is unchanged and contains an older PDF. `make course-tables` rebuilds the evidence tables and runs the [v5 claim audit](notes/manuscript_v5_2026-11-21_v1/CLAIM_AUDIT.md); `make counter-sweep` checks the sweep table alone.
 
-This repository accompanies [Clock-Sensitive Waits and Fault-Aware Repair in Zephyr RTC Tests](paper/draft/main.pdf). It contains the manuscript source, frozen protocols and prompts, all saved generated C test sources, experiment and analysis scripts, and non-binary run records.
+This repository accompanies [Clock-Sensitive Waits in Developer and LLM-Generated Zephyr RTC Tests](paper/draft/main_v6.pdf). It contains the manuscript source, frozen protocols and prompts, all saved generated C test sources, experiment and analysis scripts, and non-binary run records.
 
 ## Contents
 
-- [Paper source](paper/draft/main.tex) and [PDF](paper/draft/main.pdf).
+- [Paper source](paper/draft/main_v6.tex) and [PDF](paper/draft/main_v6.pdf); [`main.tex`](paper/draft/main.tex) is the older v5 draft.
 - [Dated protocol amendments](paper/DESIGN.md).
 - [Generated tests](generated/): the frozen factorial and earlier test cohorts, including prompts and saved C sources. Build outputs and per-call temporary logs are omitted.
 - [Harness](harness/) and [analysis](analysis/): simulator runners, replay and fault tools, and analysis code and ledgers.
@@ -23,8 +23,9 @@ the final integrity checks. The original run records and traces are in
 
 The final submission's [data dictionary, file/field catalogue and commands](DATA.md)
 describe every retained results/analysis artifact and the evidence archive.
-**`make tables` rebuilds all eight manuscript tables from archived records without
-Renode.** Python 3.11+ and make are sufficient; a cached archive can be supplied
+**`make tables` rebuilds the eight original evidence tables from archived records without
+Renode;** the final paper's numbers and tables are checked by
+`notes/manuscript_v19_2026-12-03_v1/verify_manuscript_v19.py`. Python 3.11+ and make are sufficient; a cached archive can be supplied
 with `make tables EVIDENCE_ARCHIVE=/absolute/path/rtc-submission-evidence-v1.tar.gz`.
 Final reconciliation outputs are in
 [`phase3_package_v2`](notes/final_submission_2026-11-02_v1/phase3_package_v2/).
