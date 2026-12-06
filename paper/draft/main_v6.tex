@@ -34,7 +34,7 @@ We study these questions for Zephyr~\cite{zephyrpinned} RTC and counter tests on
 RQ1--RQ3 measure flakiness as clock sensitivity: which tests fail at some legal clock speed; RQ4 measures fault detection. Section~\ref{sec:repair} then asks how to fix a sensitive wait without losing fault detection. We selected developer tests \emph{purposively}, and generated specifications requested precise checks, so the comparison is \textbf{not evidence that models write better tests}.
 
 \section{Background: RTC Waits for Software Engineers}
-An \emph{oscillator} produces the clock signal that hardware counts. The STM32F4's RTC can run from its low-speed internal RC oscillator (LSI), which DS8626 Rev 12 specifies at 17--47 kHz, 32 kHz typical~\cite{stm32f407datasheet}; the pinned Zephyr board definition selects LSI. The CPU runs from an 8-MHz crystal (HSE) through the PLL, and ST trims even the internal HSI oscillator to $\pm1\%$ at 25\,\textdegree{}C~\cite{stm32f407datasheet}, so LSI is the clock that varies. A \emph{prescaler} divides that clock: Zephyr programs $P=128\times250=32000$, so one RTC second (one counter \emph{tick}) ideally lasts $P/f$ seconds at oscillator frequency $f$, exactly 1 s only at 32 kHz. An \emph{alarm} asks the RTC to raise an \emph{interrupt} when it reaches a target time; the driver then runs a \emph{callback} or sets a pending flag that the test reads. The test itself measures its wait with kernel uptime, which comes from the CPU clock and does not change with $f$.
+An \emph{oscillator} produces the clock signal that hardware counts. The STM32F4's RTC can run from its low-speed internal RC oscillator (LSI), which DS8626 Rev 12 specifies at 17--47 kHz, 32 kHz typical~\cite{stm32f407datasheet}; the pinned Zephyr board definition selects LSI. The CPU runs from an 8-MHz crystal (HSE) through the PLL, and ST trims even the internal HSI oscillator to $\pm1\%$ at 25\,\textdegree{}C~\cite{stm32f407datasheet}, so LSI is the clock that varies. A \emph{prescaler} divides that clock: Zephyr programs $P=128\times250=32000$, so one RTC second (one counter \emph{tick}) ideally lasts $P/f$ seconds at oscillator frequency $f$, exactly 1~s only at 32~kHz. An \emph{alarm} asks the RTC to raise an \emph{interrupt} when it reaches a target time; the driver then runs a \emph{callback} or sets a pending flag that the test reads. The test itself measures its wait with kernel uptime, which comes from the CPU clock and does not change with $f$.
 
 \textbf{Running example.} Zephyr's RTC alarm-callback test sets an alarm ten RTC seconds ahead, sleeps 13 s of uptime (source lines 120 and 132) and asserts that the callback ran. The RTC counts whole ticks, so an alarm set partway through a tick has already used part of it; we call that offset the alarm's \emph{phase}. Ten RTC seconds take $320000/f$ simulated seconds ($f$ in Hz): 10 s at 32 kHz, but 18.824 s at the legal minimum of 17 kHz. Ideally the test fails below 24.615~kHz; because the alarm can start partway through an RTC second, the real boundary falls between 22.154 and 24.615 kHz. Lengthening the sleep fixes that, but if the sleep exceeds 32 s, a broken 10-kHz clock (where ten RTC seconds take up to 32 s) also passes.
 
@@ -45,7 +45,7 @@ An \emph{oscillator} produces the clock signal that hardware counts. The STM32F4
 
 \textbf{Generated tests.} For the same three task purposes, three models from one vendor family (gpt-6-luna, gpt-6-sol and gpt-6-astra via codex-cli 0.158.0-alpha.2.1; hereafter Luna, Sol and Astra) each wrote five source-only Zephyr test suites per task: 45 attempts per prompt. The \emph{base} prompt gives a purpose-derived specification only; the \emph{clock-spec} prompt inserts the same three sentences into each task: LSI ``is characterized from 17 to 47 kHz'', ``the selected RTC prescaler is fixed at 128 $\times$ 250'', and ``This clock bound alone does not specify an ISR-to-thread delivery-latency bound.'' We generated 45 new suites with it. The models wrote each suite from scratch, without upstream tests or execution feedback. Of the generated suites, 66 of 90 attempts pass build, functional and five fresh 32-kHz nominal runs (34 base, 32 clock-spec); we measure all 66. Of the 24 rejected, 15 fail to build, eight fail functional checks and one fails its first nominal run; 23 are Luna's. Luna's 15 build failures are API or header errors: nine call \texttt{rtc\_alarm\_\allowbreak{}get\_time} with too few arguments, two call \texttt{rtc\_alarm\_\allowbreak{}is\_pending} with too many, three include a missing header and one has a type error. The prompts name functions without parameter lists, but Sol and Astra built all 60 attempts. Luna's seven usable suites are all counting suites, so its zero observed failures say nothing about alarm tests.
 
-\textbf{Execution.} Renode v1.17.0 changes only the simulated clock speed of its existing RTC model, and each run is a fresh process. Each test runs at 102 clock speeds: for each configuration, the two endpoints of its legal interval plus 100 whole-Hz speeds drawn uniformly at random with fixed seeds (the \emph{seeded settings}), on a university supercomputer (TACC Lonestar6). F4, F767 (an F4 configuration replica) and F746 use 17--47 kHz; H753 uses 29.760--33.600 kHz~\cite{stm32h753datasheet}. All share \textbf{one existing Renode STM32F4 RTC model}, and counter applications use \textbf{non-stock RTC-only configurations}. We dropped three configurations that crashed or produced no output (listed in the repository).
+\textbf{Execution.} Renode v1.17.0 changes only the simulated clock speed of its existing RTC model, and each run is a fresh process. Each test runs at 102 clock speeds: for each configuration, the two endpoints of its legal interval plus 100 whole-Hz speeds drawn uniformly at random with fixed seeds (the \emph{seeded settings}), on a university supercomputer (TACC Lonestar6). F4, F767 (an F4 configuration replica) and F746 use 17--47 kHz; H753 uses 29.760--33.600~kHz~\cite{stm32h753datasheet}. All share \textbf{one existing Renode STM32F4 RTC model}, and counter applications use \textbf{non-stock RTC-only configurations}. We dropped three configurations that crashed or produced no output (listed in the repository).
 
 \textbf{Quality metrics and why we chose them.} \emph{Mutation testing} seeds small syntactic faults (mutants) into code and asks whether tests fail; it is the standard way to compare test-suite fault-detection ability~\cite{jia2011mutation}, and controlled studies found that mutant detection tracks detection of real faults~\cite{andrews2005mutation,just2014mutants}. Our source-to-source generator made 909 one-edit variants (mutants) of the RTC driver with standard C operators (operator replacement, condition negation, statement deletion), since Mull cannot run in bare-metal firmware. We dropped mutants that compile to identical code, duplicate another or sit on lines no test runs, and ran each test against each at 32 kHz. Mutation score is the share killed, killed/(killed+survived); a run that hits its time cap counts as killed, and the assertion-only score drops such kills. We also report driver line coverage. Nominal-clock mutants cannot change the clock rate, so we add targeted timing faults, following timeliness mutation testing~\cite{nilsson2004timeliness}: fast 64-kHz and slow 10-kHz oscillators (outside the legal range), a nominal-clock \emph{nonarrival fault} that suppresses alarm delivery or freezes counting reads, and alarm-compare offsets of $-1$ or $+1$ RTC second. A \emph{detection} means a test assertion fails under the injected fault.
 
@@ -61,7 +61,7 @@ An \emph{oscillator} produces the clock signal that hardware counts. The STM32F4
 \input{tables/expanded_course_v2.tex}
 \end{table}
 
-\textbf{Attribution and repeatability.} All 470 failing slots have references: 277 waiting references pass, 88 clean-state cascade references pass and 105 rate references fail. H753 has no observed failures in its narrower interval, consistent with its tighter oscillator specification, though its short-relative case ran at only 10 of 102 settings. We ran unchanged full applications in 30 fresh processes per cell: the F4 callback fails 30/30 at 23.673 kHz and passes 30/30 at 23.847 and 32 kHz; counter all-channels fails 30/30 at 29.143 kHz and passes 30/30 at 29.352 and 32 kHz. All 180 outcomes match archived vectors, so there is no mixed verdict within these six cells: the developer tests are deterministically clock-sensitive.
+\textbf{Attribution and repeatability.} All 470 failing slots have references: 277 waiting references pass, 88 clean-state cascade references pass and 105 rate references fail. H753 has no observed failures in its narrower interval, consistent with its tighter oscillator specification, though its short-relative case ran at only 10 of 102 settings. We ran unchanged full applications in 30 fresh processes per cell: the F4 callback fails 30/30 at 23.673 kHz and passes 30/30 at 23.847 and 32~kHz; counter all-channels fails 30/30 at 29.143 kHz and passes 30/30 at 29.352 and 32 kHz. All 180 outcomes match archived vectors, so there is no mixed verdict within these six cells: the developer tests are deterministically clock-sensitive.
 
 \subsection{RQ2: LLM tests from a base prompt}\label{sec:generated}
 Of 45 base-prompt attempts, 34 are usable (Luna 4, Sol 15, Astra 15). All 66 usable generated suites passed five of five fresh runs at 32 kHz, so we saw no same-setting flakiness at the nominal rate. Of 15 attempts per task, 10 callback, 10 pending and 14 counting suites qualify. \textbf{Three of 34 have observed legal failures}: Sol r01, Sol r03 and Astra r05, all base-prompt alarm-pending suites, failing at 11, 13 and 13 of 100 seeded settings. Like the selected developer tests, they fail only on slow legal clocks. Of the other 31, 28 pass all 102 settings; one callback and two pending suites pass every setting with a verdict but have incomplete runs.
@@ -73,7 +73,7 @@ Of 45 clock-spec attempts, 32 are usable (Luna 3, Sol 15, Astra 14). Of 15 attem
 Table~\ref{tab:quality} applies the same quality measures to all three sets. Raw slow-fault detection (3/3, 26/34, 23/32) is not a fair quality comparison: a wait too short for a 17-kHz clock is also too short for a 10-kHz one, so every observed clock-sensitive test ``detects'' the slow fault through its short wait. We compare suites that \emph{pass all 102 legal clocks}, reporting suites with a missing run separately. The selected developer set has none, so it cannot enter this comparison.
 
 \begin{table}[b]
-\caption{RQ4: the same metrics for all three sets. Detection and miss rows cover suites that pass all 102 clocks; model rows are detected/suites. Faults: detected/evaluable (slow 10 kHz, fast 64 kHz); one base nonarrival verdict is missing. $^{*}$Wait above twice the 17-kHz arrival, of suites with a readable wait. Assertion-only scores pool test--mutant pairs without timeout kills.}
+\caption{RQ4: the same metrics for all three sets. Detection and miss rows cover suites that pass all 102 clocks; model rows are detected/suites. Faults: detected/evaluable (slow 10~kHz, fast 64~kHz); one base nonarrival verdict is missing. $^{*}$Wait above twice the 17-kHz arrival, of suites with a readable wait. Assertion-only scores pool test--mutant pairs without timeout kills.}
 \label{tab:quality}\small\centering\setlength{\tabcolsep}{3pt}
 \input{tables/quality_by_set_v19.tex}
 \end{table}
@@ -82,18 +82,19 @@ Table~\ref{tab:quality} applies the same quality measures to all three sets. Raw
 
 \begin{figure}[t]\centering
 \begin{tikzpicture}
-\begin{axis}[width=\columnwidth,height=3.3cm,xmin=10,xmax=65,ymin=-0.75,ymax=2.15,
+\begin{axis}[width=\columnwidth,height=3.0cm,xmin=10,xmax=65,ymin=-0.95,ymax=1.92,
  xlabel={Wait written in the generated suite's source (s)},ytick={0,1},yticklabels={Detects,Misses},
  xtick={15,20.824,32,40,60},xticklabels={15,20.824,32,40,60},
  tick label style={font=\footnotesize},label style={font=\footnotesize},grid=none,xtick pos=bottom,ytick pos=left,
- legend style={font=\footnotesize,at={(0.99,0.03)},anchor=south east,draw=none,fill=none},legend columns=2,legend cell align=left]
-\fill[black!12] (axis cs:28.8,-0.75) rectangle (axis cs:32,2.15);
-\addplot[black!50,dashed,forget plot] coordinates{(32,-0.75)(32,2.15)};
-\addplot[black!50,dotted,forget plot] coordinates{(20.824,-0.75)(20.824,2.15)};
-\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates{(15,0.18)(16,0.18)(20,0.18)(25,0.18)(30,0.18)(40,1.18)(45,1.18)(60,1.18)};
-\addplot[only marks,mark=triangle*,mark size=2.2pt,black!55] coordinates{(20,-0.18)(24,-0.18)(30,-0.18)(40,0.82)(60,0.82)};
+ legend style={font=\footnotesize,at={(0.5,1.02)},anchor=south,draw=none,fill=none,/tikz/every even column/.append style={column sep=8pt}},legend columns=2,legend cell align=left]
+\fill[black!12] (axis cs:28.8,-0.95) rectangle (axis cs:32,1.92);
+\addplot[black!50,dashed,forget plot] coordinates{(32,-0.95)(32,1.92)};
+\addplot[black!50,dotted,forget plot] coordinates{(20.824,-0.95)(20.824,1.92)};
+\addplot[only marks,mark=*,mark size=1.5pt,black] coordinates{(15,0.18)(16,0.18)(20,0.18)(25,0.18)(30,0.18)(40,1.18)(45,1.18)(60,1.18)};
+\addplot[only marks,mark=triangle*,mark size=1.9pt,black!55] coordinates{(20,-0.18)(24,-0.18)(30,-0.18)(40,0.82)(60,0.82)};
 \legend{Base prompt,Clock-spec prompt}
 \node[font=\footnotesize,anchor=south] at (axis cs:15,0.25) {2};
+\node[font=\footnotesize,anchor=south] at (axis cs:16.3,0.25) {1};
 \node[font=\footnotesize,anchor=south] at (axis cs:20,0.25) {2};
 \node[font=\footnotesize,anchor=south] at (axis cs:30,0.25) {4};
 \node[font=\footnotesize,anchor=south] at (axis cs:40,1.25) {2};
@@ -102,11 +103,10 @@ Table~\ref{tab:quality} applies the same quality measures to all three sets. Raw
 \node[font=\footnotesize,anchor=north] at (axis cs:30,-0.27) {4};
 \node[font=\footnotesize,anchor=north] at (axis cs:40,0.73) {2};
 \node[font=\footnotesize,anchor=north] at (axis cs:60,0.73) {3};
-\node[font=\footnotesize,anchor=west] at (axis cs:32.5,1.95) {10-kHz arrivals (28.8--32 s)};
-\node[font=\footnotesize,anchor=east] at (axis cs:20.3,1.95) {20.824 s};
+\node[font=\footnotesize,anchor=south west] at (axis cs:32.5,-0.92) {10-kHz arrivals (28.8--32 s)};
 \end{axis}
 \end{tikzpicture}
-\caption{RQ4: passing every legal clock can hide over-padding. Each generated suite's source wait against whether it detects the 10-kHz slow fault, by prompt (numbers: suites at one wait, otherwise one). Every wait above the latest ideal 10-kHz arrival (32 s) misses the fault; inside the shaded 28.8--32-s arrival band the result depends on phase, and we observed one, near zero. The dotted line is the right-sized limit of Section~\ref{sec:repair}. The three base suites at 15--16 s fail on legal clocks.}
+\caption{RQ4: passing every legal clock can hide over-padding. Each generated suite's source wait against whether it detects the 10-kHz slow fault, by prompt; a number gives how many suites share a wait. Every wait above the latest ideal 10-kHz arrival (32 s) misses the fault; inside the shaded 28.8--32-s arrival band the result depends on phase, and we observed one, near zero. The dotted line is the right-sized limit of Section~\ref{sec:repair}. The three base suites at 15--16 s fail on legal clocks.}
 \Description{Dot plot with circles for base-prompt suites and triangles for clock-spec suites. Suites with budgets of 15 to 30 seconds detect the fault; suites with budgets of 40 to 60 seconds miss it, for both prompts. A shaded band from 28.8 to 32 seconds, ending at a dashed line, marks the fault's arrival, and a dotted line marks the 20.824-second right-sized ceiling.}
 \label{fig:cohort}
 \end{figure}
@@ -162,7 +162,7 @@ RQ1--RQ4 show two opposite mistakes, waits too short and waits too long, with on
 \put(9,88){\makebox(140,8){17 kHz (legal min.): 3.765--5.647 s}}
 \put(106,58){\rule{51pt}{0.5pt}}
 \put(106,55){\rule{0.5pt}{6pt}}\put(157,55){\rule{0.5pt}{6pt}}
-\put(72,64){\makebox(120,8){10 kHz (fault): 6.4--9.6 s}}
+\put(72,64){\makebox(120,8){10 kHz (fault): 6.400--9.600 s}}
 \end{picture}
 
 \smallskip
@@ -170,7 +170,7 @@ RQ1--RQ4 show two opposite mistakes, waits too short and waits too long, with on
 \texttt{counter\_basic\_api/src/test\_counter.c}, line 692:
 \begin{lstlisting}
 - k_busy_wait(1.5*counter_ticks_to_us(dev, ticks));
-+ k_busy_wait(7648000U); /* (3P/f_min + A) s */
++ k_busy_wait(7648000U); /* 7.648 s in us */
 \end{lstlisting}
 \end{minipage}
 \caption{Counter arrival bands and the V1b wait-site change. Bars are ideal two-to-three-tick arrival intervals, not measured timestamps. Only 0.753 s separates the latest ideal legal arrival from the earliest faulty arrival. The 2-s allowance puts the deadline inside the fault band, so rejection depends on phase.}
@@ -195,7 +195,7 @@ Repair also unmasks failures in other tests (Table~\ref{tab:counter}). Where all
 \begin{figure}[t]\centering
 \begin{tikzpicture}
 \begin{axis}[width=\columnwidth,height=3.0cm,xmin=2,xmax=14,ymin=0,ymax=12,
- xlabel={Fixed wait $D$ (simulated s)},ylabel={Slow rates accepted (of 12)},
+ xlabel={Fixed wait $D$ (simulated s)},ylabel={Accepted (of 12)},
  xtick={3,6,8,10,13},xticklabels={3,6,8,10,13},
  extra x ticks={7.648},extra x tick labels={},
  ytick={0,4,8,12},tick label style={font=\footnotesize},label style={font=\footnotesize},
@@ -207,7 +207,7 @@ Repair also unmasks failures in other tests (Table~\ref{tab:counter}). Where all
 \addplot[only marks,mark=*,mark size=1.8pt,black] coordinates{(3,0)(6,1)(7.648,3)(8,4)(10,6)(13,8)};
 \legend{Accepted at some phase,At every phase,Observed}
 \node[font=\footnotesize,anchor=south] at (axis cs:3,0.3) {V0};
-\node[font=\footnotesize,anchor=north west] at (axis cs:7.7,2.8) {V1b/V2 (7.648 s)};
+\node[font=\footnotesize,anchor=west] at (axis cs:8.25,2.3) {V1b/V2 (7.648 s)};
 \node[font=\footnotesize,anchor=north] at (axis cs:13,7.4) {V1};
 \end{axis}
 \end{tikzpicture}
@@ -217,7 +217,7 @@ Repair also unmasks failures in other tests (Table~\ref{tab:counter}). Where all
 \end{figure}
 
 \begin{table}[t]
-\caption{Counter sweep, 14 rates per wait. Ideal band: $[64/D,96/D]$ kHz for $D$ in seconds. Last rej./first acc.: highest rejected and lowest accepted sampled rate (kHz), including 17 and 32 kHz. Slow acc.: too-slow rates accepted (4--14, 16 kHz). Sel. P/F: passes/failures over 14 speeds.}
+\caption{Counter sweep, 14 rates per wait. Ideal band: $[64/D,96/D]$ kHz for $D$ in seconds. Last rej./first acc.: highest rejected and lowest accepted sampled rate (kHz), including 17 and 32 kHz. Slow acc.: too-slow rates accepted (4--14, 16~kHz). Sel. P/F: passes/failures over 14 speeds.}
 \label{tab:sweep}\small\centering\setlength{\tabcolsep}{3pt}
 \input{tables/counter_sweep_v1.tex}
 \end{table}
